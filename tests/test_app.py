@@ -35,16 +35,17 @@ def call(name,args): return {'role':'assistant','content':None,'tool_calls':[{'i
 def response(msg): return io.BytesIO(json.dumps({'choices':[{'message':msg}]}).encode())
 class AgentTests(unittest.TestCase):
     def test_model_controls_order_and_error_recovery(self):
-        for order in [['bad_tool','list_dir','save_digest'],['list_dir','read_file','save_digest']]:
+        for order in [['bad_tool','fetch_feeds','list_dir','save_digest'],['list_dir','read_file','fetch_feeds','save_digest']]:
             logs=[]; a=agent.Agent({'count':5},logs.append,lambda items:'saved-id')
-            args={'bad_tool':{},'list_dir':{'path':'.'},'read_file':{'path':'missing-demo-test.md'},'save_digest':{'items':[]}}
+            args={'bad_tool':{},'fetch_feeds':{},'list_dir':{'path':'.'},'read_file':{'path':'missing-demo-test.md'},'save_digest':{'items':[]}}
             replies=[response(call(n,args[n])) for n in order]+[response({'role':'assistant','content':'完成'})]
-            with patch.dict(os.environ,{'LLM_BASE_URL':'https://model.example/v1','LLM_API_KEY':'test','LLM_MODEL':'test'}),patch('urllib.request.urlopen',side_effect=replies):
+            with patch.dict(os.environ,{'LLM_BASE_URL':'https://model.example/v1','LLM_API_KEY':'test','LLM_MODEL':'test'}),patch('urllib.request.urlopen',side_effect=replies),patch('agent.feed_items',return_value=[]):
                 self.assertEqual(a.run(),'saved-id')
             self.assertEqual([l['tool'] for l in logs],order)
             self.assertTrue(any(l['status']=='error' for l in logs))
     def test_unverified_source_rejected(self):
         a=agent.Agent({'count':5},lambda e:None,lambda i:'id')
+        a.retrieved=True
         with self.assertRaises(ValueError):a.execute('save_digest',{'items':[dict.fromkeys(['title','summary','relevance','url','published_at','topic'],'invented')]})
     def test_path_and_shell_boundaries(self):
         with self.assertRaises(ValueError):agent.safe_path('../../secret')

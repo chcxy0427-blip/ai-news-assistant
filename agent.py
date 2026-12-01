@@ -86,7 +86,7 @@ TOOLS=[
 
 class Agent:
     def __init__(self,preferences,log,save):
-        self.preferences=preferences; self.log=log; self.save=save; self.sources={}; self.saved=None
+        self.preferences=preferences; self.log=log; self.save=save; self.sources={}; self.saved=None; self.retrieved=False
     def execute(self,name,args):
         if name=='list_dir': return [p.name for p in safe_path(args['path']).iterdir()][:100]
         if name=='read_file': return safe_path(args['path']).read_text(encoding='utf-8')[:16000]
@@ -105,6 +105,7 @@ class Agent:
             for url in urls:
                 try: result.extend(feed_items(url))
                 except Exception as e: errors.append(type(e).__name__)
+            if len(errors)<len(urls): self.retrieved=True
             result=list({i['url']:i for i in result}.values())
             self.sources.update({i['url']:i for i in result}); return {'items':result,'errors':errors}
         if name=='fetch_article':
@@ -112,6 +113,7 @@ class Agent:
             return plain(fetch(args['url']))[:16000]
         if name=='save_digest':
             if self.saved: return {'digest_id':self.saved}
+            if not self.retrieved: raise ValueError('No successful news retrieval yet; retry a source before saving')
             items=args['items']
             if len(items)>self.preferences['count']: raise ValueError('Too many items')
             seen=set()
