@@ -41,7 +41,7 @@ class AgentTests(unittest.TestCase):
             replies=[response(call(n,args[n])) for n in order]+[response({'role':'assistant','content':'完成'})]
             with patch.dict(os.environ,{'LLM_BASE_URL':'https://model.example/v1','LLM_API_KEY':'test','LLM_MODEL':'test'}),patch('urllib.request.urlopen',side_effect=replies),patch('agent.feed_items',return_value=[]):
                 self.assertEqual(a.run(),'saved-id')
-            self.assertEqual([l['tool'] for l in logs],order)
+            self.assertEqual([l['tool'] for l in logs if l['tool']!='model_response'],order)
             self.assertTrue(any(l['status']=='error' for l in logs))
     def test_unverified_source_rejected(self):
         a=agent.Agent({'count':5},lambda e:None,lambda i:'id')
