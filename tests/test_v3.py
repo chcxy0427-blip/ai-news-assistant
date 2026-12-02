@@ -18,7 +18,7 @@ class TargetTests(unittest.TestCase):
         self.assertEqual(self.a.meta['missing_count'],0)
     def test_partial_requires_explanation_after_expansion(self):
         self.a.attempts={('a',1),('b',2),('c',3)};self.a.max_days=7
-        with self.assertRaisesRegex(ValueError,'Explain'):self.a.execute('save_digest',{'items':self.items[:1]})
+        with self.assertRaisesRegex(ValueError,'shortfall_reason'):self.a.execute('save_digest',{'items':self.items[:1]})
         self.a.execute('save_digest',{'items':self.items[:1],'shortfall_reason':'已检查官方机构和最近七天来源，其余新闻不符合交通关键词。'})
         self.assertEqual(self.a.meta['missing_count'],2)
     def test_cannot_save_before_checking_official(self):
@@ -37,7 +37,7 @@ class TargetTests(unittest.TestCase):
     def test_generic_infrastructure_not_traffic(self):
         self.a.preferences['keywords']='交通';self.a.evidence[self.items[0]['url']]='Generic infrastructure foundation models for satellites.'
         self.items[0]['supporting_quote']=self.a.evidence[self.items[0]['url']]
-        with self.assertRaisesRegex(ValueError,'traffic preference'):self.a.execute('save_digest',{'items':self.items})
+        with self.assertRaisesRegex(ValueError,'Unsupported .* preference'):self.a.execute('save_digest',{'items':self.items})
     def test_additional_search_preserves_read_article_evidence(self):
         url=self.items[0]['url'];body=self.a.evidence[url]
         self.a.sources[url]['evidence_level']='article_body'

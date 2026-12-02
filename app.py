@@ -10,11 +10,12 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from agent import Agent, ROOT
 from instance import single_instance
+from pool import CandidatePool
 
 BASE=Path(__file__).parent
 load_dotenv(BASE/'.env',encoding='utf-8-sig')
 DB=BASE/'data'/'brief.db'; DB.parent.mkdir(exist_ok=True)
-LOCK=threading.Lock(); STOP=threading.Event()
+LOCK=threading.Lock(); STOP=threading.Event(); POOL=None
 def now(): return datetime.now(ZoneInfo('Asia/Shanghai')).isoformat()
 @contextmanager
 def db():
@@ -23,10 +24,14 @@ def db():
         with c: yield c
     finally: c.close()
 def init():
+    global POOL
     with db() as c:
         c.executescript((BASE/'schema.sql').read_text(encoding='utf-8'))
         for table,col,sql in [('digests','metadata',"ALTER TABLE digests ADD COLUMN metadata TEXT NOT NULL DEFAULT '{}'"),('schedule_days','attempts','ALTER TABLE schedule_days ADD COLUMN attempts INTEGER NOT NULL DEFAULT 1')]:
             if col not in {r['name'] for r in c.execute('PRAGMA table_info('+table+')')}:c.execute(sql)
+    POOL=CandidatePool(DB); POOL.ensure()
+    try:POOL.prune(8)
+    except sqlite3.Error:pass
 init()
 class Preferences(BaseModel):
     name:str=Field(default='探索者',max_length=40)
@@ -98,7 +103,7 @@ def work(rid,mode,p,send_email=False):
         else:
             with db() as c: delivered=c.execute("SELECT payload FROM digests WHERE mode='live' AND delivery IN ('sent','sending','unknown')").fetchall()
             previous_urls={i['url'] for row in delivered for i in json.loads(row['payload']) if i.get('url')}
-            engine=Agent(p,lambda e:add_log(rid,e),lambda items:save(rid,mode,items),previous_urls=previous_urls)
+            engine=Agent(p,lambda e:add_log(rid,e),lambda items:save(rid,mode,items),previous_urls=previous_urls,pool=POOL)
             did=engine.run()
             with db() as c:c.execute('UPDATE digests SET metadata=? WHERE id=?',(json.dumps(engine.meta,ensure_ascii=False),did))
             file=ROOT/(did+'.md');record=json.loads(file.read_text(encoding='utf-8'));record['mode']='live'
@@ -158,7 +163,10 @@ def status():
     if today and today['status']=='failed' and today['attempts']<3:due=max(current+timedelta(seconds=30),datetime.fromisoformat(today['created_at'])+timedelta(minutes=5))
     elif today:due+=timedelta(days=1)
     elif due<current:due=current+timedelta(seconds=30)
-    return {'version':'0.3','live_ready':configured(),'smtp_ready':bool(os.getenv('SMTP_HOST') and os.getenv('SMTP_FROM')),'local_only':True,'next_run_at':due.isoformat() if p['enabled'] else None,'last_run':dict(last) if last else None}
+    return {'version':'0.4','live_ready':configured(),'smtp_ready':bool(os.getenv('SMTP_HOST') and os.getenv('SMTP_FROM')),'local_only':True,'next_run_at':due.isoformat() if p['enabled'] else None,'last_run':dict(last) if last else None,'candidates_7d':POOL.count(7) if POOL else 0}
+@app.get('/api/sources')
+def list_sources():
+    return {'items':POOL.health() if POOL else []}
 @app.get('/api/preferences')
 def get_preferences(): return preferences()
 @app.put('/api/preferences')
