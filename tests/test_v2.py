@@ -9,11 +9,11 @@ import test_app
 class QualityTests(unittest.TestCase):
     def setUp(self):
         self.a=agent.Agent({'count':3,'topics':['大模型']},lambda e:None,lambda i:'saved')
-        self.a.retrieved=True
+        self.a.retrieved=True;self.a.attempted_groups={'official'};self.a.preferences['count']=1
         self.url='https://example.org/ai'
         self.a.sources[self.url]={'published_at':'2026-12-01T09:00:00+00:00','source_name':'Example','evidence_level':'rss_summary'}
         self.a.evidence[self.url]='A verified AI model release description. '*10
-        self.item={'title':'新模型发布','summary':'来源报道了模型更新。','url':self.url,'published_at':'invented','topic':'大模型','relevance':'作为开发者，可以评估新模型在实际应用中的表现。'}
+        self.item={'title':'新模型发布','summary':'来源报道了模型更新。','url':self.url,'published_at':'invented','topic':'大模型','relevance':'作为开发者，可以评估新模型在实际应用中的表现。','supporting_quote':'A verified AI model release description.'}
     def test_headline_only_cannot_be_saved(self):
         self.a.evidence.clear()
         with self.assertRaisesRegex(ValueError,'headline'):self.a.execute('save_digest',{'items':[self.item]})
@@ -33,12 +33,12 @@ class QualityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'excluded'):self.a.execute('save_digest',{'items':[self.item]})
     def test_empty_article_is_not_evidence(self):
         self.a.evidence.clear()
-        with patch('agent.fetch',return_value='<html>Google News</html>'):
+        with patch.object(self.a.client,'text',return_value='<html>Google News</html>'):
             with self.assertRaisesRegex(ValueError,'usable'):self.a.execute('fetch_article',{'url':self.url})
         self.assertNotIn(self.url,self.a.evidence)
     def test_failed_sources_are_not_no_news(self):
         self.a.retrieved=False
-        with patch('agent.feed_items',side_effect=OSError('network failed')):
+        with patch.object(self.a.client,'feeds',side_effect=RuntimeError('All requested sources failed')):
             with self.assertRaisesRegex(RuntimeError,'All requested'):self.a.execute('fetch_feeds',{})
         self.assertFalse(self.a.retrieved)
     def test_time_filter(self):
@@ -92,7 +92,7 @@ class DeliveryTests(unittest.TestCase):
             begin.assert_called_once_with('live','2026-12-01',send_email=True)
     def test_reserved_day_not_run_twice(self):
         p=app.Preferences(enabled=True,email='recipient@example.org').model_dump()
-        with app.db() as c:c.execute('INSERT INTO schedule_days VALUES(?,?)',('2026-12-01','existing'))
+        with app.db() as c:c.execute('INSERT INTO schedule_days(day,run_id) VALUES(?,?)',('2026-12-01','existing'))
         with patch('app.preferences',return_value=p),patch('app.configured',return_value=True),patch('app.begin') as begin:
             self.assertIsNone(app.schedule_once(datetime(2026,12,1,10,0)))
             begin.assert_not_called()

@@ -1,6 +1,6 @@
 import json, os, sqlite3, threading, uuid, time, smtplib, ssl, re
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime,timedelta
 from zoneinfo import ZoneInfo
 from email.message import EmailMessage
 from contextlib import asynccontextmanager, contextmanager
@@ -9,6 +9,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from agent import Agent, ROOT
+from instance import single_instance
 
 BASE=Path(__file__).parent
 load_dotenv(BASE/'.env',encoding='utf-8-sig')
@@ -22,7 +23,10 @@ def db():
         with c: yield c
     finally: c.close()
 def init():
-    with db() as c: c.executescript((BASE/'schema.sql').read_text(encoding='utf-8'))
+    with db() as c:
+        c.executescript((BASE/'schema.sql').read_text(encoding='utf-8'))
+        for table,col,sql in [('digests','metadata',"ALTER TABLE digests ADD COLUMN metadata TEXT NOT NULL DEFAULT '{}'"),('schedule_days','attempts','ALTER TABLE schedule_days ADD COLUMN attempts INTEGER NOT NULL DEFAULT 1')]:
+            if col not in {r['name'] for r in c.execute('PRAGMA table_info('+table+')')}:c.execute(sql)
 init()
 class Preferences(BaseModel):
     name:str=Field(default='探索者',max_length=40)
@@ -34,9 +38,10 @@ class Preferences(BaseModel):
     email:str=Field(default='',max_length=200)
     time:str=Field(default='08:30',pattern=r'^(?:[01]\d|2[0-3]):[0-5]\d$')
     enabled:bool=False
+    expand_days:bool=True
 def preferences():
     with db() as c: row=c.execute('SELECT payload FROM settings WHERE id=1').fetchone()
-    return json.loads(row[0]) if row else Preferences().model_dump()
+    return {**Preferences().model_dump(),**json.loads(row[0])} if row else Preferences().model_dump()
 def configured(): return all(os.getenv(k) for k in ('LLM_BASE_URL','LLM_API_KEY','LLM_MODEL'))
 def add_log(rid,event):
     with db() as c:
@@ -60,7 +65,9 @@ def deliver(did,p):
     try:
         items=json.loads(row['payload']); msg=EmailMessage(); msg['Subject']='知更 · 每日 AI 简报'; msg['From']=os.environ['SMTP_FROM']; msg['To']=p['email']
         msg['Message-ID']='<'+did+'@ai-brief.local>'
-        msg.set_content('\n\n'.join(i['title']+'\n'+i['summary']+'\n与你相关：'+i['relevance']+'\n来源：'+i.get('source_name','')+'\n发布时间：'+i['published_at']+'\n'+i['url'] for i in items) or '最近24小时没有符合偏好的新闻。')
+        metadata=json.loads(row['metadata'] or '{}')
+        shortfall=('目标 '+str(metadata.get('target_count'))+' 条，实际 '+str(len(items))+' 条。'+metadata.get('shortfall_reason','')+'\n\n') if metadata.get('missing_count',0)>0 else ''
+        msg.set_content(shortfall+'\n\n'.join(i['title']+'\n'+i['summary']+'\n与你相关：'+i['relevance']+'\n来源：'+i.get('source_name','')+'\n来源类型：'+i.get('source_label','')+'\n发布时间：'+i['published_at']+'\n'+i['url'] for i in items) or '最近24小时没有符合偏好的新闻。')
         host=os.environ['SMTP_HOST']; port=int(os.getenv('SMTP_PORT','587'))
         if os.getenv('SMTP_SSL','false').lower()=='true': server=smtplib.SMTP_SSL(host,port,timeout=20,context=ssl.create_default_context())
         else:
@@ -89,7 +96,11 @@ def work(rid,mode,p,send_email=False):
             add_log(rid,{'tool':'demo_fixture','status':'ok','result':'读取本地示例并按偏好筛选；未调用模型、搜索或邮件服务','elapsed_ms':0})
             save(rid,mode,items)
         else:
-            did=Agent(p,lambda e:add_log(rid,e),lambda items:save(rid,mode,items)).run()
+            with db() as c: delivered=c.execute("SELECT payload FROM digests WHERE mode='live' AND delivery IN ('sent','sending','unknown')").fetchall()
+            previous_urls={i['url'] for row in delivered for i in json.loads(row['payload']) if i.get('url')}
+            engine=Agent(p,lambda e:add_log(rid,e),lambda items:save(rid,mode,items),previous_urls=previous_urls)
+            did=engine.run()
+            with db() as c:c.execute('UPDATE digests SET metadata=? WHERE id=?',(json.dumps(engine.meta,ensure_ascii=False),did))
             file=ROOT/(did+'.md');record=json.loads(file.read_text(encoding='utf-8'));record['mode']='live'
             file.write_text(json.dumps(record,ensure_ascii=False,indent=2),encoding='utf-8')
             if send_email and p['enabled']:
@@ -105,7 +116,12 @@ def begin(mode,day=None,send_email=False):
     rid=str(uuid.uuid4())
     try:
         with db() as c:
-            if day: c.execute('INSERT INTO schedule_days VALUES(?,?)',(day,rid))
+            if day:
+                prior=c.execute('SELECT s.*,r.status FROM schedule_days s LEFT JOIN runs r ON s.run_id=r.id WHERE day=?',(day,)).fetchone()
+                if prior:
+                    if prior['status']!='failed' or prior['attempts']>=3:raise HTTPException(409,'当天任务已处理')
+                    c.execute('UPDATE schedule_days SET run_id=?,attempts=attempts+1 WHERE day=?',(rid,day))
+                else:c.execute('INSERT INTO schedule_days(day,run_id) VALUES(?,?)',(day,rid))
             c.execute('INSERT INTO runs(id,created_at,mode,status) VALUES(?,?,?,?)',(rid,now(),mode,'running'))
         p=preferences()
         add_log(rid,{'tool':'preferences','status':'ok','result':json.dumps({k:v for k,v in p.items() if k!='email'},ensure_ascii=False)})
@@ -115,8 +131,9 @@ def begin(mode,day=None,send_email=False):
 def schedule_once(current=None):
     p=preferences(); current=current or datetime.now(ZoneInfo('Asia/Shanghai')); day=current.date().isoformat()
     if p['enabled'] and configured() and current.strftime('%H:%M')>=p['time']:
-        with db() as c: exists=c.execute('SELECT 1 FROM schedule_days WHERE day=?',(day,)).fetchone()
-        if not exists:
+        with db() as c: exists=c.execute('SELECT s.attempts,r.status,r.created_at FROM schedule_days s LEFT JOIN runs r ON s.run_id=r.id WHERE day=?',(day,)).fetchone()
+        retry=exists and exists['status']=='failed' and exists['attempts']<3 and (current.replace(tzinfo=ZoneInfo('Asia/Shanghai'))-datetime.fromisoformat(exists['created_at'])).total_seconds()>=300
+        if not exists or retry:
             try:return begin('live',day,send_email=True)
             except (HTTPException,sqlite3.IntegrityError):pass
     return None
@@ -124,15 +141,24 @@ def scheduler():
     while not STOP.wait(30):schedule_once()
 @asynccontextmanager
 async def lifespan(app):
-    with db() as c:
-        c.execute("UPDATE runs SET status='failed',error='服务重启中断了任务，请重新生成' WHERE status='running'")
-        c.execute("UPDATE digests SET delivery='unknown' WHERE delivery='sending'")
-    STOP.clear(); thread=threading.Thread(target=scheduler,daemon=True); thread.start()
-    yield
-    STOP.set(); thread.join(timeout=1)
+    with single_instance(DB.parent/'service.lock'):
+        with db() as c:
+            c.execute("UPDATE runs SET status='failed',error='服务重启中断了任务，请重新生成' WHERE status='running'")
+            c.execute("UPDATE digests SET delivery='unknown' WHERE delivery='sending'")
+        STOP.clear(); thread=threading.Thread(target=scheduler,daemon=True); thread.start()
+        yield
+        STOP.set(); thread.join(timeout=1)
 app=FastAPI(title='知更 AI Brief',lifespan=lifespan)
 @app.get('/api/status')
-def status(): return {'live_ready':configured(),'smtp_ready':bool(os.getenv('SMTP_HOST') and os.getenv('SMTP_FROM')),'local_only':True}
+def status():
+    p=preferences();current=datetime.now(ZoneInfo('Asia/Shanghai'));h,m=map(int,p['time'].split(':'));due=current.replace(hour=h,minute=m,second=0,microsecond=0)
+    with db() as c:
+        today=c.execute('SELECT s.attempts,r.status,r.created_at FROM schedule_days s LEFT JOIN runs r ON s.run_id=r.id WHERE day=?',(current.date().isoformat(),)).fetchone()
+        last=c.execute('SELECT status,created_at,error FROM runs ORDER BY created_at DESC LIMIT 1').fetchone()
+    if today and today['status']=='failed' and today['attempts']<3:due=max(current+timedelta(seconds=30),datetime.fromisoformat(today['created_at'])+timedelta(minutes=5))
+    elif today:due+=timedelta(days=1)
+    elif due<current:due=current+timedelta(seconds=30)
+    return {'version':'0.3','live_ready':configured(),'smtp_ready':bool(os.getenv('SMTP_HOST') and os.getenv('SMTP_FROM')),'local_only':True,'next_run_at':due.isoformat() if p['enabled'] else None,'last_run':dict(last) if last else None}
 @app.get('/api/preferences')
 def get_preferences(): return preferences()
 @app.put('/api/preferences')
@@ -148,12 +174,18 @@ def create_run(request:RunRequest): return begin(request.mode)
 def list_runs():
     with db() as c: rows=c.execute('SELECT * FROM runs ORDER BY created_at DESC LIMIT 30').fetchall()
     return [{**dict(r),'logs':json.loads(r['logs'])} for r in rows]
+@app.post('/api/runs/{rid}/retry')
+def retry_run(rid:str):
+    with db() as c:r=c.execute('SELECT mode,status FROM runs WHERE id=?',(rid,)).fetchone()
+    if not r or r['status']!='failed':raise HTTPException(400,'只有失败任务可以重试')
+    return begin(r['mode'])
 @app.get('/api/digests')
 def list_digests():
     with db() as c: rows=c.execute("SELECT d.*,r.logs AS run_logs FROM digests d JOIN runs r ON d.run_id=r.id WHERE r.status='completed' ORDER BY d.created_at DESC LIMIT 60").fetchall()
     result=[]
     for r in rows:
         entry=dict(r);logs=json.loads(entry.pop('run_logs'));entry['items']=json.loads(entry.pop('payload'))
+        entry['metadata']=json.loads(entry.get('metadata') or '{}')
         entry['profile']=next((json.loads(l['result']) for l in logs if l['tool']=='preferences'),{})
         result.append(entry)
     return result
