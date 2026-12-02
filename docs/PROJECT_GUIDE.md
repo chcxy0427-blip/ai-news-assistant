@@ -14,7 +14,9 @@ C:\Users\cxy\Documents\Codex\2026-12-01\xian\outputs\ai-brief-v3
 
 双击根目录下的 start.cmd 启动。程序会打开本机浏览器，默认地址为 http://127.0.0.1:8000；如果端口被占用，会在 8001–8009 中选择可用端口，以终端显示的地址为准。保持运行窗口打开，关闭服务后每日任务也会停止。
 
-当前没有 GitHub 项目网址：核对时 git remote 没有任何远程配置。本地有 Git 提交，不等于已经上传到 GitHub。上传代码也不等于部署网站；这个 Python 后端仍需在本机或服务器上运行。
+当前 GitHub 仓库：https://github.com/chcxy0427-blip/ai-news-assistant （私有）。分支 main，第四版标签 v0.4.0，远程已配置为 origin。
+
+本机直接连接 github.com:443 会被重置，推送是通过本地代理 127.0.0.1:7897 完成的；代理端口不同时用 `git config http.proxy` 调整。上传代码不等于部署网站；这个 Python 后端仍需在本机或服务器上运行。
 
 交付文件放在同级 outputs 目录：知更-AI简报源码-v3.zip、第三版-真实简报与调用记录.html，以及本说明的浏览器版。源码包包含 .git 历史，不含本地 .env、个人数据和虚拟环境。
 
@@ -132,32 +134,37 @@ Git 是本机的版本记录工具；GitHub 是存放远程代码仓库的平台
 
 保存文件只改变工作区；git commit 把改动记入本地历史；git push 才把已经提交的内容同步到远程。第一次推送 main 会带上这条分支可达的既有历史，不必重建仓库。
 
-## 7. 第一次上传到 GitHub
+## 7. 已经上传到 GitHub，以后怎么推送
 
-先登录 GitHub，创建一个空仓库，例如 ai-news-assistant。可先设为 Private；不要勾选初始化 README、.gitignore 或 License，以免与现有本地历史产生额外合并步骤。操作依据：[GitHub 官方导入指南](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github?platform=windows)。
+仓库已创建并完成首次推送：https://github.com/chcxy0427-blip/ai-news-assistant （Private）。main 分支和 v0.4.0 标签都在远程，origin 已配置。远程仓库不应再初始化 README 或 .gitignore，否则会产生额外合并步骤。
 
-在 PowerShell 中进入项目目录，确认位置和已有历史：
+在 PowerShell 中进入项目目录，确认状态：
 
 ```powershell
 Set-Location 'C:\Users\cxy\Documents\Codex\2026-12-01\xian\outputs\ai-brief-v3'
 git status
-git log --oneline -8
+git log --oneline -5
 git remote -v
 ```
 
-把下面的 YOUR_USERNAME 换成你的 GitHub 用户名；如果创建了不同的仓库名，也要一起替换。只有当前还没有 origin 时才执行 remote add：
+以后提交并推送：
 
 ```powershell
-git remote add origin https://github.com/YOUR_USERNAME/ai-news-assistant.git
-git push -u origin main
-git push origin v0.4.0
+git add .
+git diff --cached
+git commit -m "fix: 本次实际修改的内容"
+git push
 ```
 
-main 推送代码和提交历史；最后一条单独推送第四版标签。标签推送规则参见 [GitHub 推送说明](https://docs.github.com/en/get-started/using-git/pushing-commits-to-a-remote-repository)。推送成功后，打开刚创建的仓库页面，检查文件、提交历史和 v0.4.0 标签。
+本机直连 github.com:443 会失败，推送需要走本地代理。当前仓库已这样配置过一次命令级代理；如果换成新终端仍超时，用：
 
-首次认证可按 Git Credential Manager 的提示在浏览器登录。若 HTTPS 命令行直接要求密码，应使用 GitHub 个人访问令牌，而不是 GitHub 登录密码；也可以配置 SSH。不要把令牌放进仓库 URL、文档或 .env.example。参见 [GitHub 认证说明](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github)。
+```powershell
+git -c http.proxy=http://127.0.0.1:7897 push
+```
 
-如果提示 origin already exists，先查看 git remote -v；确认地址错误后再用 git remote set-url origin 新地址。遇到 non-fast-forward，应先了解远程新增内容再合并，不要直接强制覆盖。本次只提供上传步骤，没有替你创建或推送 GitHub 仓库。
+首次认证使用 GitHub 个人访问令牌，而不是登录密码。令牌只在命令行输入，不要写进仓库 URL、文档或 .env.example。本次使用的令牌已出现在对话里，建议到 GitHub → Settings → Developer settings → Personal access tokens 重新生成一个，并删掉旧令牌。参见 [GitHub 认证说明](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github)。
+
+遇到 non-fast-forward，先 `git pull --rebase` 了解远程新增内容再推送，不要直接强制覆盖。`.env`、`data/`、`.venv/` 已被 .gitignore 忽略，不要用 `git add -f` 强制加入。
 
 ## 8. 以后需要实时上传吗
 
