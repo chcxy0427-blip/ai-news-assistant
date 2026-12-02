@@ -5,7 +5,7 @@ import agent,sources
 class TargetTests(unittest.TestCase):
     def setUp(self):
         self.a=agent.Agent({'count':3,'topics':['大模型'],'expand_days':True},lambda e:None,lambda items:'saved')
-        self.a.retrieved=True;self.a.attempted_groups={'official'};self.items=[]
+        self.a.retrieved=True;self.a.attempted_groups={'official','all'};self.items=[]
         for n in range(3):
             u='https://openai.com/news/test'+str(n)
             self.a.sources[u]={'published_at':'2026-12-02T00:00:00+00:00','source_name':'OpenAI','evidence_level':'rss_summary'}
@@ -27,6 +27,11 @@ class TargetTests(unittest.TestCase):
     def test_fabricated_quote_rejected(self):
         self.items[0]['supporting_quote']='This is a completely fabricated quotation from a nonexistent source.'
         with self.assertRaisesRegex(ValueError,'supporting_quote'):self.a.execute('save_digest',{'items':self.items})
+    def test_typographic_apostrophe_does_not_reject_valid_quote(self):
+        body="The company’s open model supports autonomous vehicles."
+        self.a.evidence[self.items[0]['url']]=body
+        self.items[0]['supporting_quote']=body.replace('’',"'")
+        self.assertEqual(self.a.execute('save_digest',{'items':self.items})['count'],3)
     def test_generic_infrastructure_not_traffic(self):
         self.a.preferences['keywords']='交通';self.a.evidence[self.items[0]['url']]='Generic infrastructure foundation models for satellites.'
         self.items[0]['supporting_quote']=self.a.evidence[self.items[0]['url']]

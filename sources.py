@@ -14,7 +14,7 @@ class ArticleText(HTMLParser):
         if tag in ('br','img','hr','input','meta','link','source','wbr','area','embed','param','track','col'):return
         self.depth+=1
         attrs=dict(attrs);classes=attrs.get('class','').split()
-        if set(classes).intersection({'entry-content','post-content','article-content','article__content','content_body'}):
+        if set(classes).intersection({'entry-content','post-content','post_content','article','article-content','article__content','content_body'}):
             self.buffers.append([]);self.active.append((self.depth,self.buffers[-1]))
         if tag in ('script','style','nav','footer'):self.skip+=1
     def handle_endtag(self,tag):
@@ -44,7 +44,7 @@ REGISTRY=[
  ('量子位','https://www.qbitai.com/feed','media'),
  ('IT之家','https://www.ithome.com/rss/','media')]
 TOPICS=['大模型','开源生态','AI 应用','前沿研究','AI 编程']
-KEYWORD_ALIASES={'交通':('交通','traffic','transportation','autonomous vehicle','autonomous driving','self-driving','parking','road network','自动驾驶','停车','出行','logistics','物流')}
+KEYWORD_ALIASES={'交通':('交通','traffic','transportation','autonomous vehicle','autonomous driving','self-driving','parking','road network','自动驾驶','停车','出行','logistics','物流','车辆','红灯','绿灯','公交','车路云','拥堵','无人驾驶','traffic light','road safety','mobility')}
 
 def keyword_passages(text,keywords):
     terms=[t for word,aliases in KEYWORD_ALIASES.items() if word in keywords for t in aliases]

@@ -37,13 +37,25 @@ class AgentTests(unittest.TestCase):
     def test_model_controls_order_and_error_recovery(self):
         for order in [['bad_tool','fetch_feeds','list_dir','save_digest'],['list_dir','read_file','fetch_feeds','save_digest']]:
             logs=[]; a=agent.Agent({'count':5},logs.append,lambda items:'saved-id')
-            a.attempts={('test',1),('test',2),('test',3)};a.max_days=7
+            a.attempted_groups={'all'};a.attempts={('test',1),('test',2),('test',3)};a.max_days=7
             args={'bad_tool':{},'fetch_feeds':{},'list_dir':{'path':'.'},'read_file':{'path':'missing-demo-test.md'},'save_digest':{'items':[],'shortfall_reason':'已检查官方来源并补充检索，当前没有符合条件的新闻。'}}
             replies=[response(call(n,args[n])) for n in order]+[response({'role':'assistant','content':'完成'})]
             with patch.dict(os.environ,{'LLM_BASE_URL':'https://model.example/v1','LLM_API_KEY':'test','LLM_MODEL':'test'}),patch('urllib.request.urlopen',side_effect=replies),patch('agent.SourceClient.feeds',return_value={'items':[],'errors':[]}):
                 self.assertEqual(a.run(),'saved-id')
             self.assertEqual([l['tool'] for l in logs if l['tool']!='model_response' and l['status']!='running'],order)
             self.assertTrue(any(l['status']=='error' for l in logs))
+    def test_malformed_model_arguments_do_not_poison_next_request(self):
+        a=agent.Agent({'count':1},lambda e:None,lambda i:'saved');bad=call('list_dir',{})
+        bad['tool_calls'][0]['function']['arguments']='{"path":"broken'
+        calls=[]
+        def reply(req,**kwargs):
+            payload=json.loads(req.data);calls.append(payload)
+            if len(calls)==1:return response(bad)
+            for m in payload['messages']:
+                for tool in m.get('tool_calls',[]):json.loads(tool['function']['arguments'])
+            a.saved='saved';return response({'role':'assistant','content':'完成'})
+        with patch.dict(os.environ,{'LLM_BASE_URL':'https://model.example/v1','LLM_API_KEY':'test','LLM_MODEL':'test'}),patch('urllib.request.urlopen',side_effect=reply):self.assertEqual(a.run(),'saved')
+        self.assertEqual(len(calls),2)
     def test_unverified_source_rejected(self):
         a=agent.Agent({'count':5},lambda e:None,lambda i:'id')
         a.retrieved=True
