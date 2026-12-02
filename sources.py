@@ -48,7 +48,13 @@ KEYWORD_ALIASES={'交通':('交通','traffic','transportation','autonomous vehic
 
 def keyword_passages(text,keywords):
     terms=[t for word,aliases in KEYWORD_ALIASES.items() if word in keywords for t in aliases]
-    return [s.strip()[:300] for s in re.split(r'(?<=[.!?。])\s+',text) if any(t in s.lower() for t in terms)][:8]
+    result=[]
+    for sentence in re.split(r'(?<=[.!?。！？])\s*',text):
+        positions=[sentence.lower().find(t) for t in terms if t in sentence.lower()]
+        if positions:
+            start=max(0,min(positions)-80) if len(sentence)>300 else 0
+            result.append(sentence[start:start+280].strip())
+    return result[:8]
 def canonical(url):
     p=urlsplit(url);query=[(k,v) for k,v in parse_qsl(p.query) if not k.startswith('utm_') and k not in ('ref','source','oc')]
     path=p.path.rstrip('/')

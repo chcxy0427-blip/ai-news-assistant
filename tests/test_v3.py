@@ -24,9 +24,11 @@ class TargetTests(unittest.TestCase):
     def test_cannot_save_before_checking_official(self):
         self.a.attempted_groups.clear()
         with self.assertRaisesRegex(ValueError,'official'):self.a.execute('save_digest',{'items':self.items})
-    def test_fabricated_quote_rejected(self):
+    def test_fabricated_quote_replaced_with_real_source(self):
         self.items[0]['supporting_quote']='This is a completely fabricated quotation from a nonexistent source.'
-        with self.assertRaisesRegex(ValueError,'supporting_quote'):self.a.execute('save_digest',{'items':self.items})
+        self.a.execute('save_digest',{'items':self.items})
+        self.assertIn(self.items[0]['supporting_quote'],self.a.evidence[self.items[0]['url']])
+        self.assertTrue(self.items[0]['quote_from_source'])
     def test_typographic_apostrophe_does_not_reject_valid_quote(self):
         body="The company’s open model supports autonomous vehicles."
         self.a.evidence[self.items[0]['url']]=body
