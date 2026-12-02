@@ -1,0 +1,592 @@
+{
+  "run_id": "888c1323-9ff9-4f79-99aa-c73beefdef1b",
+  "status": "completed",
+  "error": null,
+  "logs": [
+    {
+      "tool": "preferences",
+      "status": "ok",
+      "result": "{\"name\": \"探索者\", \"role\": \"开发者\", \"topics\": [\"大模型\"], \"keywords\": \"交通\", \"exclude\": \"\", \"count\": 3, \"time\": \"08:30\", \"enabled\": false, \"expand_days\": true, \"relax_when_short\": true, \"monitor\": true}"
+    },
+    {
+      "tool": "model_response",
+      "status": "ok",
+      "round": 1,
+      "result": "{\"usage\": {\"total_tokens\": 2347, \"completion_tokens\": 134, \"prompt_tokens\": 2213, \"prompt_tokens_details\": {\"cached_tokens\": 2048}}, \"requested_tools\": [\"fetch_feeds\", \"fetch_feeds\", \"fetch_feeds\", \"candidate_pool\"]}"
+    },
+    {
+      "tool": "fetch_feeds",
+      "status": "running",
+      "round": 1,
+      "result": "开始执行工具"
+    },
+    {
+      "tool": "hydrate",
+      "status": "ok",
+      "result": "自动补读 3 条候选正文"
+    },
+    {
+      "tool": "fetch_feeds",
+      "status": "ok",
+      "round": 1,
+      "elapsed_ms": 375,
+      "arguments": "{\"source_group\": \"official\", \"days\": 1, \"query\": \"交通\"}",
+      "result": "{\"items\": [{\"title\": \"NVIDIA’s Kari Briski: Open Models Are Driving a ‘Fundamental Shift in Developing and Building Software’\", \"url\": \"https://blogs.nvidia.com/blog/gtc-washington-dc-kari-briski-open-models/\", \"published_at\": \"2026-12-01T23:13:57+00:00\", \"excerpt\": \"“We’re going through a fundamental shift in developing and building software,” said Kari Briski, vice president of open models and software at NVIDIA, opening her spotlight session today at GTC Washington, D.C. For almost 30 years now, “developers were programming logic and instructions into computers,” she said, “and now we have software that reasons and thinks and acts towards a goal. It’s just incredible.” That raises a question for every organization, Briski said: “Who owns that intelligence behind the software?” The publishers of the 2,000 most-downloaded open models on Hugging Face are “all over the place, coming from everywhere. They’re everybody,” she said, calling out researchers, startups, model optimizers, enterprises and individuals running local intelligence. NVIDIA partners across industries are using open models for: protein design for drug discovery, optimizing logistics for national security, saving languages from extinction, designing silicon faster, forecasting weath\", \"source_name\": \"NVIDIA Blog\", \"source_rank\": 1, \"source_label\": \"官方 / 机构原始发布\", \"evidence_level\": \"rss_summary\", \"outside_24h\": false, \"previously_sent\": false, \"keyword_match\": true, \"topic_match\": true}, {\"title\": \"NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines\", \"url\": \"https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/\", \"published_at\": \"2026-12-02T01:19:00+00:00\", \"excerpt\": \"The last few technology waves were digital. The next one is physical, Rev Lebaredian, vice president of physical AI simulation at NVIDIA, said Tuesday at GTC Washington, D.C., where he announced new open models for humanoid robots and navigation, a safety-certified robot chip and a research humanoid built with Agile Robots. “We have to actually build physical things inside the physical world to power it,” Lebaredian said. Super intelligence (SI) runs on energy, and producing it at scale requires a massive infrastructure buildout , one that creates jobs and opens up growth across industries, he explained. Read All NVIDIA GTC Washington, D.C., Announcements More than $600 billion has been invested in U.S. SI infrastructure over the past year, accounting for 25% of U.S. GDP growth in 2025, and the buildout supports 5.5 million new American jobs. This also expands what can be built, he said, as SI moves from knowledge work to the factory floor and helps reimagine industries. “This one is p\", \"source_name\": \"NVIDIA Blog\", \"source_rank\": 1, \"source_label\": \"官方 / 机构原始发布\", \"evidence_level\": \"rss_summary\", \"outside_24h\": false, \"previously_sent\": false, \"keyword_match\": false, \"topic_match\": true}, {\"title\": \"NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Agents\", \"url\": \"https://blogs.nvidia.com/blog/gtc-washington-dc-justin-boitano-agents-security/\", \"published_at\": \"2026-12-01T22:23:50+00:00\", \"excerpt\": \"Putting agents to work requires secure, trusted infrastructure — and NVIDIA and its partners are collaborating to build these systems for every industry, shared Justin Boitano, the company’s vice president of enterprise, Tuesday at NVIDIA GTC Washington, D.C. “Agents are the new applications putting tokens to work. Trust requires infrastructure controls built specifically for agents,” Boitano said. “And so, as an ecosystem, we need to reinvent the entire technology stack to harden it and prepare for this world of agents.” Boitano identified the rise of OpenClaw earlier this year as the moment he realized personal agents were going to do useful work. Read All NVIDIA GTC Washington, D.C., Announcements “Now, personal agents are everywhere,” he said. “You’ve got all these companies building personal agents for consumers…it is really the ne"
+    },
+    {
+      "tool": "fetch_feeds",
+      "status": "running",
+      "round": 1,
+      "result": "开始执行工具"
+    },
+    {
+      "tool": "hydrate",
+      "status": "ok",
+      "result": "自动补读 3 条候选正文"
+    },
+    {
+      "tool": "fetch_feeds",
+      "status": "ok",
+      "round": 1,
+      "elapsed_ms": 437,
+      "arguments": "{\"source_group\": \"research\", \"days\": 1, \"query\": \"交通\"}",
+      "result": "{\"items\": [{\"title\": \"专访华为Fellow李世军：共建开源鸿蒙跨平台中间件生态，夯实万物智联数字底座\", \"url\": \"https://www.oschina.net/news/503974\", \"published_at\": \"2026-12-02T10:55:09+08:00\", \"excerpt\": \"2026 年 11 月，华为宣布搭载 HarmonyOS 5/6/7 的手机、平板和电脑设备正式达成 1 亿台里程碑，搭载开源鸿蒙生态的各类型设备已突破 14 亿台，覆盖金融、超高清、航天、教育、商显、工业、警务、城市、交通、医疗、电力、能源、政务等多个关键行业。 万物智联时代，终端硬件走向高度异构，消费设备、行业终端算力跨度巨大...\", \"source_name\": \"OSCHINA 社区最新新闻\", \"source_rank\": 2, \"source_label\": \"技术社区\", \"evidence_level\": \"rss_summary\", \"outside_24h\": false, \"previously_sent\": false, \"keyword_match\": true, \"topic_match\": false}, {\"title\": \"谷歌 DeepMind 开源细胞反应预测模型“CellGemma”\", \"url\": \"https://www.oschina.net/news/504003/google-deepmind-cellgemma\", \"published_at\": \"2026-12-02T19:14:28+08:00\", \"excerpt\": \"Google DeepMind 推出了新的开源模型，用来预测细胞对药物的反应。它做到的成果是：在一个实验室里，用算法找出一种能让原本对 CAR-T 免疫疗法没反应的肿瘤细胞变得有反应的药。 模型叫 CellGemma，12 月 1 日发布，它是 Gemma 系列里的新一代基础模型，专门做细胞反应预测。 要说清楚它解决什么问题，得先理解一个难点：...\", \"source_name\": \"OSCHINA 社区最新新闻\", \"source_rank\": 2, \"source_label\": \"技术社区\", \"evidence_level\": \"rss_summary\", \"outside_24h\": false, \"previously_sent\": false, \"keyword_match\": false, \"topic_match\": true}, {\"title\": \"这款编程 Agent 为了优化体验，专门开发“定制”字体 OpenMono\", \"url\": \"https://www.oschina.net/news/504002\", \"published_at\": \"2026-12-02T17:59:41+08:00\", \"excerpt\": \"一个等宽字体，90 种样式、9 个字重、5 种宽度、55 个代码连字，免费开源。 OpenMono 由 Anomaly 出品，SIL Open Font License 1.1 协议。它基于 Iosevka 构建。Iosevka 是 Belleve Invis 做的著名等宽字体，Anomaly 用自家做的等宽字体编辑器 Punch 来生成 OpenMono。 Anomaly 做它是为了 OpenCode——那个覆盖终端、桌...\", \"source_name\": \"OSCHINA 社区最新新闻\", \"source_rank\": 2, \"source_label\": \"技术社区\", \"evidence_level\": \"rss_summary\", \"outside_24h\": false, \"previously_sent\": false, \"keyword_match\": false, \"topic_match\": false}, {\"title\": \"百度开源 0.5B 参数的小模型，能把任何图片重画成可编辑的 SVG 矢量图\", \"url\": \"https://www.oschina.net/news/504000\", \"published_at\": \"2026-12-02T16:59:25+08:00\", \"excerpt\": \"百度文心多模态团队 12 月 1 日开源了 Unlimited SVG，是继 Unlimited OCR 系列之后 Unlimited 家族的新成员。 模型做的事说起来简单：给它一张图，它像人类画师临摹那样，一笔一画把整张图重绘成 SVG。输出是结构化、可逐层编辑的矢量代码，不是像素。 这跟传统的矢量化技术有个本质区别。 老办法是沿像素轮廓描点，再把...\", \"source_name\": \"OSCHINA 社区最新新闻\", \"source_rank\": 2, \"source_label\": \"技术社区\", \"evidence_level\": \"rss_summary\", \"outside_24h\": false, \"previously_sent\": false, \"keyword_match\": false, \"topic_match\": false}, {\"title\": \"Cappy Agent 正式发布：让企业数据分析更简单、更智能\", \"url\": \"https://www.oschina.net/news/503998\", \"published_at\": \"2026-12-02T16:06:05+08:00\", \"excerpt\": \"2026 年 11 月 26 日，飞轮科技正式发布企业数据分析 Agent Cappy。Cappy 用自然语言沉淀和复用业务规则，支持数据团队统一部署，提供 Web、IM、MCP 多种便捷访问入口，支持对话式智能数据分析和报表生成，让企业数据分析更简单、更智能，准确率达到 90% 以上。 越来越多用户开始在 Apache Doris 和 SelectDB 数仓上构建...\", \"source_name\": \"OSCHINA 社区最新新闻\", \"source_rank\": 2, \"source_label\": \"技术社区\", \"evidence_level\": \"rss_summary\", \"outside_24h\": false, \"previously_sent\": false, \"keyword_match\": false, \"topic_match\": false}, {\"title\": \"所有人都用 AI 作弊，这家公司干脆要求技术面试时必须用 AI\", \"url\": \"https://www.oschina.net/news/503996\", \"published_at\": \"2026-12-02T15:27:27+08:00\", \"excerpt\": \"一家 AI 创业公司把考核应聘者的“远程技术测试”环节取消了，理由很直接：\\\"所有人都在这上面作弊。\\\" 说这话的是 Warp 的 COO 兼首席人事官 Gabriella Garcia。Warp 是一家位于纽约的公司，核心业务是用 AI 自动化工资、合规和福利流程。 据了解，该公司之前会让应聘者在面试之外的时间完成一项技术任务并提交结果，但 ...\", \"source_name\": \"OSCHINA 社区最新新闻\", \"source_rank\": 2, \"source_label\": \"技术社区\", \"evidence_level\": \"rss_summary\", \"outside_24h\": false, \"previously_sent\": false, \"keyword_match\": false, \"topic_match\": false}, {\"title\": \"🔥Jync v2.5.0 · 用户管理、ETL 批次写入方式与克隆、原生 uuid、CDC 部分列更新\", \"url\": \"https://www.oschina.net/news/503994\", \"published_at\": \"2026-12-02T15:04:17+08:00\", \"excerpt\": \"本版概要 v2.5.0 是 2.4.9 之后的功能版本：新增管理员用户管理（改名、建号、改角色、重置密码、删除、资源归属转移）、ETL 批次的新建写入方式 / 批量修改 / 克隆 / 加表继承、PostgreSQL 与 openGauss 的原生 uuid 目标，以及 PostgreSQL CDC 对未变化 TOAST 列的部分列更新；同时修复 GaussDB A 兼容绑定、LOB 物化与...\", \"source_name\": \"OSCHINA 社区最新新闻\", \"source_rank\": 2, \"source_label\": \"技术社区\", \"evidence_level\": \"rss_summary\", \"outside_24h\": false, \"previously_sent\": false, \"keyword_match\": false, \"topic_match\": false}, {\"title\": \"ty 1.0 正式发布：Rust 编写的 Python 类型检查器、已被 OpenAI 广泛部署使用\", \"url\": \"https://www.oschina.net/news/503991/astral-ty-1-0\", \"published_at\": \"2"
+    },
+    {
+      "tool": "fetch_feeds",
+      "status": "running",
+      "round": 1,
+      "result": "开始执行工具"
+    },
+    {
+      "tool": "hydrate",
+      "status": "ok",
+      "result": "自动补读 4 条候选正文"
+    },
+    {
+      "tool": "fetch_feeds",
+      "status": "ok",
+      "round": 1,
+      "elapsed_ms": 453,
+      "arguments": "{\"source_group\": \"media\", \"days\": 1, \"query\": \"交通\"}",
+      "result": "{\"items\": [{\"title\": \"5999 → 4499 元：努比亚 NaviX Ultra 第二代豆包手机直降，赠百万安全保障服务\", \"url\": \"https://www.ithome.com/1/035/929.htm\", \"published_at\": \"2026-12-02T11:07:25+00:00\", \"excerpt\": \"努比亚 NaviX Ultra 手机今日正式发布，也就是大家俗称的第二代豆包手机。 售价 5999 元起，首发国补到手价 5499 元起。 今日京东直降千元，低至 4599 元即可入手： 京东 努比亚 NaviX Ultra 12 期免息 含上述赠品 国补后 4499 元起 直达链接 另外下单加赠： 399 元 1 年期 AI 手机百万安全保障服务（AI 手机使用过程中泄密 → 导致账户资金损失 → 至高赔偿 100 万元） PLUS 会员加赠 189 元 DOUBLE TUNE 耳夹式耳机 努比亚 NaviX Ultra 可选幻梦、蓝境、黑色、白色四款配色， 搭载第五代骁龙 8 至尊版移动平台 ，支持豆包手机助手带来生成式 AI 和智能体 AI 体验。 努比亚 NaviX Ultra 将搭载 集成指纹识别的独立 AI 按键 ，支持方言识别能力、语音唤醒能力，并内置 Seed 最新全双工语音大模型，按键位置也进行了优化，更方便操作。 屏幕方面，努比亚 NaviX Ultra 搭载 6.78 英寸 1~144Hz LTPO 2.0 自适应刷新率屏幕 ，支持 100% DCI-P3 色域、4500 尼特峰值亮度，搭载 Q10+ 发光材料，还有 DC 调光 + 2160Hz PWM 调光。 另外，这款新机还搭载： 2 亿像素主摄 、5000 万像素超广角、6400 万像素潜望长焦摄像头，配备 AI 影像大师、语音导拍功能； 星河冷控散热系统，7100m㎡立体均热 VC； 机身厚度 7.62mm， 7100mAh 第 5 代南海电池 ，支持 90W 有线快充 + 50W 无线快充； 星穹全域通信系统，全链路网络通讯增强引擎。 努比亚 NaviX Ultra 宣称以“听得懂、能干活、记得住、够安全”四项核心能力，定义智能体手机品类标准。 努比亚未来也将开放系统级 Agent 能力 ，携手生态伙伴探索新范式。 此款具备四大核心底层能力： 深度推理可听懂复杂指令，自主拆解规划执行路径； 泛化能力实现跨应用知识迁移，举一反三适配陌生场景； 主动探索自我纠错，灵活应对不确定性； 超长上下文遵循，支撑长链路操作始终紧扣用户初始目标。 努比亚 NaviX Ultra 宣称在闹市、早高峰地铁等嘈杂环境下 AI 唤醒率优于竞品 48%，句准率优于竞品 21%， 还支持粤语、闽南语等十余种方言\", \"source_name\": \"IT之家\", \"source_rank\": 3, \"source_label\": \"媒体 / 其他来源\", \"evidence_level\": \"rss_summary\", \"outside_24h\": false, \"previously_sent\": false, \"keyword_match\": true, \"topic_match\": true}, {\"title\": \"75.7%！清华系具身大脑公司拿下 LADDER-Lite 最高公开成绩\", \"url\": \"https://www.leiphone.com/category/ai/mS9o3cNHf8D5m5Tb.html\", \"published_at\": \"2026-12-02T18:23:00+08:00\", \"excerpt\": \"robot use agent的又一力作：千诀 PoliAct 登顶长程任务榜单，跑通具身第三条路。 作者丨 齐铖湧 编辑丨岑 峰 半个月前，美国奥斯汀的 CoRL 现场，Agentic Robotics 被单独列为一个展示单元。 同一场会上，伯克利和英伟达展示了 GaP 框架，用多个智能体把独立技能组装成可执行的机器人程序；英伟达新发布的 GR00T 2 也开放了 API，专门供上层推理模型调度技能。 图：CoRL 2026 官方博客头图 “大模型编排＋技能库调用”，已经是巨头们的共同动作。 榜单那边的变化更直接。 GPT-6 Astra 在具身领域小试牛刀，零训练冲上 RoboDojo，得分超过榜上全部 40 个专为机器人训练的策略。官方只好改规则，把 Agent 单独列成一个榜。 开源社区也有动静。一份 84 页的 Agentic Robotics 综述冲上 Hugging Face 热度榜第一。 此前声量很高的 VLA 和世界模型公司，这段时间反倒安静了不少。 顶会、benchmark、开源社区，都在往同一个架构上靠：System 0/1/2 。 S2 负责语义理解与任务规划，S1 提供 VLA、WAM 等技能，S0 负责本体的实时控制。 这背后的逻辑是：大语言模型在文字世界中无所不能，但物理世界没有撤回键。过去大家比谁能完成一个单点动作，现在比谁能把一件繁琐的事，连续稳定地从头做到尾。 最近，这条赛道上有了一个新成绩。 清华系具身大脑公司千诀科技， 其研发 的机器人操作智能体 PoliAct1-Preview，在 LADDER-Lite 上拿到 75.7% 的任务成功率 ，成为官网展示的最高公开成绩。 它走的正是 Agentic 具身智能架构这条路线。如此高的成功率如何达到的？机器人的未来真的属于 Agentic 么？ 图：截图与数 据来自L ADDER官网 01 一张地狱级难度的具身榜单， 和行业的第三条路线 先说 LADDER，这是一个由 INSAIT 和 NVIDIA 联合推出的机器人长程操作评测榜单。 和大多数全仿真榜单不同，它主打就是 长程任务+真机复测 ，难度被具身行业内称为“地狱级挑战”。 之所以大部分具身公司都无法拿到高分，是因为过去大家都在死磕两条技术路线。 第一条路线，是让通用大模型直接上手。 它的问题出在执行上。 前一段 GPT-6 \", \"source_name\": \"雷峰网\", \"source_rank\": 3, \"source_label\": \"媒体 / 其他来源\", \"evidence_level\": \"rss_summary\", \"outside_24h\": false, \"previously_sent\": false, \"keyword_match\": true, \"topic_match\": true}, {\"title\": \"阿里多模态「一门三杰」：可灵盖坤、字节周畅、阿里张迪同台打擂\", \"url\": \"https://www.leiphone.com/category/industrynews/pFw8yy0M72dmUT0Q.html\", \"published_at\": \"2026-12-02T17:46:00+08:00\", \"excerpt\": \"2026 年的 AI 视频赛道，热得发烫。而在这场混战的牌桌上，排名靠前的几家：快手可灵、字节 Seedance、阿里 HappyHorse，如果把操盘手的履历扒开，会发现一个颇有意思的巧合： 他们都出自同一个地方 —— 阿里。 盖坤 ，可灵 AI 公司董事兼 CEO，原快手高级副总裁，阿里妈妈 P10 出身； 周畅 ，字节 Seed 多模态方向核心负责人，原阿里达摩院通义千问技术负责人； 张迪 ，阿里集团VP，HappyHorse 视频生成项目负责人，原阿里妈妈技术专家。 有人说，从杭州走出的多模态“一门三杰”，如今分赴三家大厂，各自手握重兵，把一场关于多模态未来的技术竞速，打成了阿里旧将之间的同门对决。 也有人说，阿里当年在多模态领域攒下的深厚家底，正以另一种方式在行业里开枝散叶。 01 盖坤：从阿里妈妈 P10，到可灵一号位 三个人里，盖坤可以说是资历最老的一个。 2011 年以第一批“阿里星”身份加入阿里的时候，盖坤花名“靖世”，一路做到阿里妈妈精准展示技术部的资深总监，P10 级别的算法专家。那时候的阿里妈妈，是阿里最赚钱的部门之一，也是技术大牛扎堆的地方。 多位接近人士告诉雷峰网，盖坤在阿里妈妈深耕近十年，练就了两个旁人很难复制的本事。 第一个是拉队伍的能力。 在一些前同事看来，盖坤不是那种只会写代码的技术宅，而是能把人聚起来、把方向定下来的leader。后来他离开阿里加入快手，一大帮技术同事也跟着他从杭州去了北京。 第二个是 push 愿景的能力。 用内部人王浩的话说，盖坤“非常有 vision（愿景），并且能够让别人相信他的 vision”。他会先认定一个方向，然后游说上下左右的人，把这件事做成功。 “在快手的时候，有一次，他给做某个前沿技术方向的员工打高绩效，团队内部对此一度出现不同声音，他逐一沟通对齐，向大家解释其中的长期价值。” 但也有一些内部人告诉雷峰网，盖坤后期在阿里，面临了不少挑战。 他与周靖人（曾任阿里云首席科学家，后出任淘宝搜索推荐事业部负责人）在 AI 与搜索广告技术路线上存在一定竞争关系。随着阿里技术体系的整合与职级晋升，周靖人开始统筹更庞大的技术版图，原本平起平坐的两人，汇报关系发生了微妙的倾斜。 “本来两人就有瑜亮之争，后来架构调整，盖坤要向靖人汇报，再后来他就走了。”一位接近人士张淼透露。 不过，坊间还有另一种说法：彼时，阿\", \"source_name\": \"雷峰网\", \"source_rank\": 3, \"source_label\": \"媒体 / 其他来源"
+    },
+    {
+      "tool": "candidate_pool",
+      "status": "running",
+      "round": 1,
+      "result": "开始执行工具"
+    },
+    {
+      "tool": "candidate_pool",
+      "status": "ok",
+      "round": 1,
+      "elapsed_ms": 46,
+      "arguments": "{\"days\": 7, \"limit\": 40, \"query\": \"交通\"}",
+      "result": "{\"items\": [{\"url\": \"https://www.leiphone.com/category/ai/mS9o3cNHf8D5m5Tb.html\", \"title\": \"75.7%！清华系具身大脑公司拿下 LADDER-Lite 最高公开成绩\", \"source_name\": \"雷峰网\", \"published_at\": \"2026-12-02T18:23:00+08:00\", \"excerpt\": \"robot use agent的又一力作：千诀 PoliAct 登顶长程任务榜单，跑通具身第三条路。 作者丨 齐铖湧 编辑丨岑 峰 半个月前，美国奥斯汀的 CoRL 现场，Agentic Robotics 被单独列为一个展示单元。 同一场会上，伯克利和英伟达展示了 GaP 框架，用多个智能体把独立技能组装成可执行的机器人程序；英伟达新发布的 GR00T 2 也开放了 API，专门供上层推理模型调度技能。 图：CoRL 2026 官方博客头图 “大模型编排＋技能库调用”，已经是巨头们的共同动作。 榜单那边的变化更直接。 GPT-6 Astra 在具身领域小试牛刀，零训练冲上 RoboDojo，得分超过榜上全部 40 个专为机器人训练的策略。官方只好改规则，把 Agent 单独列成一个榜。 开源社区也有动静。一份 84 页的 Agentic Robotics 综述冲上 Hugging Face 热度榜第一。 此前声量很高的 VLA 和世界模型公司，这段时间反倒安静了不少。 顶会、benchmark、开源社区，都在往同一个架构上靠：System 0/1/2 。 S2 负责语义理解与任务规划，S1 提供 VLA、WAM 等技能，S0 负责本体的实时控制。 这背后的逻辑是：大语言模型在文字世界中无所不能，但物理世界没有撤回键。过去大家比谁能完成一个单点动作，现在比谁能把一件繁琐的事，连续稳定地从头做到尾。 最近，这条赛道上有了一个新成绩。 清华系具身大脑公司千诀科技， 其研发 的机器人操作智能体 PoliAct1-Preview，在 LADDER-Lite 上拿到 75.7% 的任务成功率 ，成为官网展示的最高公开成绩。 它走的正是 Agentic 具身智能架构这条路线。如此高的成功率如何达到的？机器人的未来真的属于 Agentic 么？ 图：截图与数 据来自L ADDER官网 01 一张地狱级难度的具身榜单， 和行业的第三条路线 先说 LADDER，这是一个由 INSAIT 和 NVIDIA 联合推出的机器人长程操作评测榜单。 和大多数全仿真榜单不同，它主打就是 长程任务+真机复测 ，难度被具身行业内称为“地狱级挑战”。 之所以大部分具身公司都无法拿到高分，是因为过去大家都在死磕两条技术路线。 第一条路线，是让通用大模型直接上手。 它的问题出在执行上。 前一段 GPT-6 Astra 出来，就有人拿它测了 LIBERO，结果很惊人，接近满分。但换到真实家庭长程任务 BEHAVIOR， 成功率只有 37% 。 插头插插座，它 11 次全部失败。还有一次，杯柄看着挂上了，杯子其实落在桌面上。 第二条路线，是只押注一个更强的 VLA 或 WAM。 策略模型擅长高频、精细的接触动作，但它回答不了“做到第几步了、上一步到底成没成”。 比如拧螺丝拧丢了，它就不知道该怎么办。 再来看 LADDER 的出题方式，看似很简单：把 1 到 10 个子目标写进同一条指令，然后看机器人能不能一口气做完。 比如让它把九样水果按指定顺序，分别放进盘子和收纳箱。 完整评测有 145 项任务，分布在 RoboLab、RobotArena 和 SimplerEnv 三个仿真环境里。 判定全自动：有一样东西没放到位，整项任务就记失败。 难点也正在于它强调的长程。 假设每一步有 95% 的把握，连做十步，整体成功率只剩六成左右。 现实比这个算式更糟：一次轻碰可能推歪箱子，或者挡住下一个目标，之后每一步的起点都更差了。 此前的成绩说明了这一点：榜单方测过的最强系统，任务完成率只有 63.3%。 物体数量一旦加到 8 到 10 个，成功率掉到 34.8%。 然而，具身的第三条路线出现了：Agentic 架构，它的核心是分工合作。 上层的 Agent 负责拆任务、调技能、核对结果，VLA 和 WAM 退到技能层，执行那些不需要反复思考的动作。 有点类似弹钢琴的肌肉记忆。 过去大家不敢用这个路线，是因为 Agent 想得慢，物理世界不会停下来等它；毫米级装配这类动作，端到端策略目前也更拿手。 但这次，PoliAct1-Preview 凭借着超强的架构， 成功率一点也不慢 。 PoliAct1-Preview 参与的，是 LADDER-Lite 评测。这个评测的特点，是从完整基准中挑出了 \", \"evidence_level\": \"article_body\", \"source_rank\": 3, \"source_label\": \"媒体 / 其他来源\", \"outside_24h\": false, \"previously_sent\": false, \"keyword_hits\": 5, \"matched_terms\": [\"大模型\", \"端到端\", \"大语言模型\", \"语言模型\", \"推理模型\"]}, {\"url\": \"https://www.ithome.com/1/035/807.htm\", \"title\": \"美团“红灯停表”单均补时 63 秒登上热搜，已覆盖 1847 万笔订单\", \"source_name\": \"IT之家\", \"published_at\": \"2026-12-02T09:27:12+00:00\", \"excerpt\": \"IT之家 12 月 2 日消息，“美团红灯停表已为骑手单均补时 63 秒”今日登上微博热搜。截至 11 月 12 日，美团“红灯停表”功能覆盖的订单量为 2586 万单，惠及近 277 万人次，单均补时约为 63 秒。 IT之家注意到，美团骑手官方公众号今日早些时候发文，其中披露，截至当前，“红灯停表”功能已累计为骑手订单补时覆盖 1847 万笔，平均每单补时 62 秒。 “红灯停表”的核心机制是交管部门将路口实时信号灯数据与配送平台打通。骑手在路口停稳等待红灯时，系统自动暂停配送计时，绿灯续行后恢复；订单完结时，累计等灯时长顺延至最晚送达时间，全程无需骑手手动申诉。 该功能于 2026 年 7 月 31 日由美团联合苏州公安交管部门首次上线，此后扩展至无锡、北京、镇江等城市。 无锡是这一机制落地的关键节点。8 月 17 日，无锡宣布“红灯停表”实现全城覆盖，接入全市 4253 个信号灯路口，成为全国首个全域落地该功能的城市。其技术底座是“车路云一体化”系统与配送平台的数据贯通（车路云一体化指车辆、道路基础设施与云端平台之间的实时数据协同），系统时延稳定控制在 1 秒以内，用于精准识别骑手是否处于红灯等待状态。 在“红灯停表”之外，美团同步推进的“团宝”AI 跑单小助手也在本次交通安全日活动中披露了安全侧进展。“团宝”是美团发布的骑手 AI 智能体助手，具备等灯提示、事故多发路段提示、绿波通行、逆行识别和智能速度提醒五项功能。美团骑手公众号文章进一步说明，“团宝”支持全程免手持语音交互，骑手在骑行中无需低头操作手机即可完成问路、找换电柜等操作。 根据美团骑手官方公众号文章，无锡骑手高师傅表示，午高峰不再因等红灯而担心超时；梁溪交管大队惠山中队长黄嘉称，功能上线后骑手闯红灯概率“明显变小”。 苏州试点数据显示，落地 20 天内，试点区域骑手闯红灯率环比下降 20.9%，截至 8 月 25 日，苏州市区骑手闯红灯违法率下降 27.5%，事故率下降 12.4%。\", \"evidence_level\": \"article_body\", \"source_rank\": 3, \"source_label\": \"媒体 / 其他来源\", \"outside_24h\": false, \"previously_sent\": false, \"keyword_hits\": 5, \"matched_terms\": [\"交通\", \"车辆\", \"红灯\", \"绿灯\", \"车路云\"]}, {\"url\": \"https://www.leiphone.com/category/industrynews/2wl3n54Lod7WYjLx.html\", \"title\": \"OmAI联汇再获资本青睐完成新一轮融资，加速领跑物理AI基础模型\", \"source_name\": \"雷峰网\", \"published_at\": \"2026-12-02T11:50:00+08:00\", \"excerpt\": \"从数字智能走向物理智能，从底层模型创新走向产业基础设施建设，OmAI 联汇正以端侧原生多模态基础模型，推动人工智能在真实物理世界的规模化落地。 近日，OmAI联汇再获资本青睐，宣布完成新一轮融资，本轮融资获得多家产业资本及专业投资机构的共同支持。这是公司继此前今年8月份数亿元融资后再度获得资本市场认可，进一步助其加速领跑物理AI基础模型，也充分彰显了其技术路线的前瞻性、商业化能力及长期产业价值。 当数字AI进入到物理AI，人工智能产业正迎来新一轮范式革命 。如果说大语言模型重塑了数字世界的生产力，那么物理 AI 将进一步重塑实体世界的生产与运营方式。当机器从被动执行指令走向自主感知、理解、决策与行动，具备持续感知、实时推理和自主决策能力的端侧原生多模态基础模型，将成为连接人工智能与物理世界的关键基础设施。"
+    },
+    {
+      "tool": "model_response",
+      "status": "ok",
+      "round": 2,
+      "result": "{\"usage\": {\"total_tokens\": 58197, \"completion_tokens\": 257, \"prompt_tokens\": 57940, \"prompt_tokens_details\": {\"cached_tokens\": 0}}, \"requested_tools\": [\"fetch_article\", \"fetch_article\", \"fetch_article\"]}"
+    },
+    {
+      "tool": "fetch_article",
+      "status": "running",
+      "round": 2,
+      "result": "开始执行工具"
+    },
+    {
+      "tool": "fetch_article",
+      "status": "ok",
+      "round": 2,
+      "elapsed_ms": 78,
+      "arguments": "{\"url\": \"https://www.ithome.com/1/035/807.htm\"}",
+      "result": "{\"text\": \"IT之家 12 月 2 日消息，“美团红灯停表已为骑手单均补时 63 秒”今日登上微博热搜。截至 11 月 12 日，美团“红灯停表”功能覆盖的订单量为 2586 万单，惠及近 277 万人次，单均补时约为 63 秒。 IT之家注意到，美团骑手官方公众号今日早些时候发文，其中披露，截至当前，“红灯停表”功能已累计为骑手订单补时覆盖 1847 万笔，平均每单补时 62 秒。 “红灯停表”的核心机制是交管部门将路口实时信号灯数据与配送平台打通。骑手在路口停稳等待红灯时，系统自动暂停配送计时，绿灯续行后恢复；订单完结时，累计等灯时长顺延至最晚送达时间，全程无需骑手手动申诉。 该功能于 2026 年 7 月 31 日由美团联合苏州公安交管部门首次上线，此后扩展至无锡、北京、镇江等城市。 无锡是这一机制落地的关键节点。8 月 17 日，无锡宣布“红灯停表”实现全城覆盖，接入全市 4253 个信号灯路口，成为全国首个全域落地该功能的城市。其技术底座是“车路云一体化”系统与配送平台的数据贯通（车路云一体化指车辆、道路基础设施与云端平台之间的实时数据协同），系统时延稳定控制在 1 秒以内，用于精准识别骑手是否处于红灯等待状态。 在“红灯停表”之外，美团同步推进的“团宝”AI 跑单小助手也在本次交通安全日活动中披露了安全侧进展。“团宝”是美团发布的骑手 AI 智能体助手，具备等灯提示、事故多发路段提示、绿波通行、逆行识别和智能速度提醒五项功能。美团骑手公众号文章进一步说明，“团宝”支持全程免手持语音交互，骑手在骑行中无需低头操作手机即可完成问路、找换电柜等操作。 根据美团骑手官方公众号文章，无锡骑手高师傅表示，午高峰不再因等红灯而担心超时；梁溪交管大队惠山中队长黄嘉称，功能上线后骑手闯红灯概率“明显变小”。 苏州试点数据显示，落地 20 天内，试点区域骑手闯红灯率环比下降 20.9%，截至 8 月 25 日，苏州市区骑手闯红灯违法率下降 27.5%，事故率下降 12.4%。 广告声明：文内含有的对外跳转链接（包括不限于超链接、二维码、口令等形式），用于传递更多信息，节省甄选时间，结果仅供参考，IT之家包含外链的文章均包含本声明。\", \"keyword_passages\": [\"IT之家 12 月 2 日消息，“美团红灯停表已为骑手单均补时 63 秒”今日登上微博热搜。\", \"截至 11 月 12 日，美团“红灯停表”功能覆盖的订单量为 2586 万单，惠及近 277 万人次，单均补时约为 63 秒。\", \"IT之家注意到，美团骑手官方公众号今日早些时候发文，其中披露，截至当前，“红灯停表”功能已累计为骑手订单补时覆盖 1847 万笔，平均每单补时 62 秒。\", \"“红灯停表”的核心机制是交管部门将路口实时信号灯数据与配送平台打通。\", \"骑手在路口停稳等待红灯时，系统自动暂停配送计时，绿灯续行后恢复；订单完结时，累计等灯时长顺延至最晚送达时间，全程无需骑手手动申诉。\", \"8 月 17 日，无锡宣布“红灯停表”实现全城覆盖，接入全市 4253 个信号灯路口，成为全国首个全域落地该功能的城市。\", \"其技术底座是“车路云一体化”系统与配送平台的数据贯通（车路云一体化指车辆、道路基础设施与云端平台之间的实时数据协同），系统时延稳定控制在 1 秒以内，用于精准识别骑手是否处于红灯等待状态。\", \"在“红灯停表”之外，美团同步推进的“团宝”AI 跑单小助手也在本次交通安全日活动中披露了安全侧进展。\"], \"evidence_level\": \"article_body\", \"resolved_url\": \"\", \"official_links\": []}"
+    },
+    {
+      "tool": "fetch_article",
+      "status": "running",
+      "round": 2,
+      "result": "开始执行工具"
+    },
+    {
+      "tool": "fetch_article",
+      "status": "ok",
+      "round": 2,
+      "elapsed_ms": 328,
+      "arguments": "{\"url\": \"https://www.leiphone.com/category/ai/mS9o3cNHf8D5m5Tb.html\"}",
+      "result": "{\"text\": \"75.7%！清华系具身大脑公司拿下 LADDER-Lite 最高公开成绩 | 雷峰网 您正在使用IE低版浏览器，为了您的雷峰网账号安全和更好的产品体验，强烈建议使用更快更安全的浏览器 雷峰网公开课 活动中心 GAIR 专题 爱搞机 业界 人工智能 学术 开发者 智能驾驶 数智化 零售数智化 金融数智化 工业数智化 医疗数智化 城市数智化 金融科技 科技巨头 银行AI 金融云 风控与安全 医疗科技 医疗AI 投融资 医疗器械 互联网医疗 生物医药 健康险 芯片 政企安全 智慧城市 智慧安防 智慧教育 智慧交通 智慧社区 智慧零售 智慧政务 智慧地产 行业云 工业互联网 工业软件 工业安全 5G工业互联网 工业转型实践 AIoT 物联网 智能硬件 机器人 智能家居 此为临时链接，仅用于文章预览，将在 时失效 人工智能 正文 发私信给 齐铖湧 发送 0 75.7%！清华系具身大脑公司拿下 LADDER-Lite 最高公开成绩 本文作者： 齐铖湧 2026-12-02 18:23 导语： robot use agent的又一力作：千诀 PoliAct 登顶长程任务榜单，跑通具身第三条路。 robot use agent的又一力作：千诀 PoliAct 登顶长程任务榜单，跑通具身第三条路。 作者丨 齐铖湧 编辑丨岑 峰 半个月前，美国奥斯汀的 CoRL 现场，Agentic Robotics 被单独列为一个展示单元。 同一场会上，伯克利和英伟达展示了 GaP 框架，用多个智能体把独立技能组装成可执行的机器人程序；英伟达新发布的 GR00T 2 也开放了 API，专门供上层推理模型调度技能。 图：CoRL 2026 官方博客头图 “大模型编排＋技能库调用”，已经是巨头们的共同动作。 榜单那边的变化更直接。 GPT-6 Astra 在具身领域小试牛刀，零训练冲上 RoboDojo，得分超过榜上全部 40 个专为机器人训练的策略。官方只好改规则，把 Agent 单独列成一个榜。 开源社区也有动静。一份 84 页的 Agentic Robotics 综述冲上 Hugging Face 热度榜第一。 此前声量很高的 VLA 和世界模型公司，这段时间反倒安静了不少。 顶会、benchmark、开源社区，都在往同一个架构上靠：System 0/1/2 。 S2 负责语义理解与任务规划，S1 提供 VLA、WAM 等技能，S0 负责本体的实时控制。 这背后的逻辑是：大语言模型在文字世界中无所不能，但物理世界没有撤回键。过去大家比谁能完成一个单点动作，现在比谁能把一件繁琐的事，连续稳定地从头做到尾。 最近，这条赛道上有了一个新成绩。 清华系具身大脑公司千诀科技， 其研发 的机器人操作智能体 PoliAct1-Preview，在 LADDER-Lite 上拿到 75.7% 的任务成功率 ，成为官网展示的最高公开成绩。 它走的正是 Agentic 具身智能架构这条路线。如此高的成功率如何达到的？机器人的未来真的属于 Agentic 么？ 图：截图与数 据来自L ADDER官网 01 一张地狱级难度的具身榜单， 和行业的第三条路线 先说 LADDER，这是一个由 INSAIT 和 NVIDIA 联合推出的机器人长程操作评测榜单。 和大多数全仿真榜单不同，它主打就是 长程任务+真机复测 ，难度被具身行业内称为“地狱级挑战”。 之所以大部分具身公司都无法拿到高分，是因为过去大家都在死磕两条技术路线。 第一条路线，是让通用大模型直接上手。 它的问题出在执行上。 前一段 GPT-6 Astra 出来，就有人拿它测了 LIBERO，结果很惊人，接近满分。但换到真实家庭长程任务 BEHAVIOR， 成功率只有 37% 。 插头插插座，它 11 次全部失败。还有一次，杯柄看着挂上了，杯子其实落在桌面上。 第二条路线，是只押注一个更强的 VLA 或 WAM。 策略模型擅长高频、精细的接触动作，但它回答不了“做到第几步了、上一步到底成没成”。 比如拧螺丝拧丢了，它就不知道该怎么办。 再来看 LADDER 的出题方式，看似很简单：把 1 到 10 个子目标写进同一条指令，然后看机器人能不能一口气做完。 比如让它把九样水果按指定顺序，分别放进盘子和收纳箱。 完整评测有 145 项任务，分布在 RoboLab、RobotArena 和 SimplerEnv 三个仿真环境里。 判定全自动：有一样东西没放到位，整项任务就记失败。 难点也正在于它强调的长程。 假设每一步有 95% 的把握，连做十步，整体成功率只剩六成左右。 现实比这个算式更糟：一次轻碰可能推歪箱子，或者挡住下一个目标，之后每一步的起点都更差了。 此前的成绩说明了这一点：榜单方测过的最强系统，任务完成率只有 63.3%。 物体数量一旦加到 8 到 10 个，成功率掉到 34.8%。 然而，具身的第三条路线出现了：Agentic 架构，它的核心是分工合作。 上层的 Agent 负责拆任务、调技能、核对结果，VLA 和 WAM 退到技能层，执行那些不需要反复思考的动作。 有点类似弹钢琴的肌肉记忆。 过去大家不敢用这个路线，是因为 Agent 想得慢，物理世界不会停下来等它；毫米级装配这类动作，端到端策略目前也更拿手。 但这次，PoliAct1-Preview 凭借着超强的架构， 成功率一点也不慢 。 PoliAct1-Preview 参与的，是 LADDER-Lite 评测。这个评测的特点，是从完整基准中挑出了 10 项任务、112 个回合 。 PoliAct1-Preview 完整做完了其中 86 个 。 按官网采用的三环境等权口径， 任务成功率是 75.7% 。 如果把 112 个回合直接合并计算，结果是 76.9%。 图：LADDER-Lite 评测总体对比 我们对照了官网数据，PoliAct1-Preview 的表现如下： 比 Gemini 4 Carbon（71.5%）高 4.2 个百分点 比 Claude Fable 5.2（66.0%）高 9.7 个百分点 比 GPT-6 Astra（62.5%）高 13.2 个百分点 差距最大的是 RobotArena 环境： 81.2% 对 Carbon 的 62.5% 。 SimplerEnv 上，两者都是 83.3%。 这个成绩目前展示在官网 Community Submissions 板块，正式主榜收录还在推进中。 简单解释一下这个数据中体现出的细节。 第一个细节：子目标完成率的反差。 PoliAct1-Preview 的子目标完成率是 76.9%，其实低于 Carbon、Fable 5.2 和 Astra，后三者都在 81.6% 到 82.3% 之间。 可它们的任务成功率反而更低。 也就是说，有些系统常常做了很多步，最后却没收尾。PoliAct1-Preview 更擅长把整件事做完。 桌子收拾了八成，在用户眼里通常还是“没收拾”。 第二个细节：PoliAct1 在四项任务拿了满分。 根据技术报告的内容，PoliAct1 在叉子放进锅里；勺子和玉米放上布、鸡腿放进锅；金属锅和蘑菇放上黄布；胡萝卜和勺子进盘子、茄子放上毛巾。 这四项任务共 48 个回合， 全部成功 。 它们考的是细长物体怎么夹、中空的锅具从哪里下手，以及每样东西该去哪儿。 第三个细节：考记性的 relay7e，PoliAct1 表现特别好。 这项任务要求机器人在胡萝卜、勺子、茄子之间依次中继搬运，最后把最初那根胡萝卜再搬一次。 机器人得记住谁是谁、搬到了哪一步。 24 个回合里，PoliAct1-Preview 成功了 16 个 。 第四个细节：被碰歪的箱子，居然被 PoliAct1 救回来了。 在一项按顺序装水果的任务里，机械臂刚开始接近时就碰到了箱子，箱口明显歪向一边。 按理想流程，这一回合基本就废了。 系统没有停下。它先把箱子扶正，大约 46 秒时箱口重新朝上，随后橙子、柠檬、青柠、香蕉依次入箱，以 1597 步 完成全部 4 个子目标。 一个案例能说明这种恢复能力存在，但不代表任何翻倒都能自动救回来。 第五个细节：千诀把短板也公开了。 十物体分流任务 comp_route_10， 8 个回合全部失败 ，子目标完成率 36.25%。 六件物体共用一块布的 scene45_6goal，只成功了 2 个回合。RoboLab 环境整体成功率 62.5%，仍低于 Carbon 的 68.8%。 其实这一点不难理解：子目标一多、空间一挤，这套系统就开始吃力。 相反，技术报告中这几个数字摆出来，反而让观众觉得，千诀这次的测评成绩 75.7% 成功率更可信。（雷峰网） 02 详细拆解75.7% 是怎么拿到的 为了彻底了解PoliAct如此solid的原因，我们特地拆解了千诀PoliAct的架构。 简单来说，PoliAct 是千诀面向机器人操作场景打造的智能体接口：输入 RGB-D 图像，输出操作位姿。 底层用了部分开源组件，成绩的关键在千诀自研的 Agentic 架构。 它有五个模块，每一个都对着一类常见的失败。 图：PoliAct1-Preview 技术报告截图 物理世界认知，对付“会想不会做”。 千诀在开源组件之上加入了面向操作的感知模块，以及对物理环境和物体的理解模块，都封装在系统内部。 动作输出层同时兼容传统的 Action Head 和 Agentic 输出两种方式，具体走哪条路，由任务来定。 分层决策，对付“一口吃成胖子”。 上层任务智能体、中间推理层和底层执行模块协同工作，把一个大目标拆成有先后顺序、有"
+    },
+    {
+      "tool": "fetch_article",
+      "status": "running",
+      "round": 2,
+      "result": "开始执行工具"
+    },
+    {
+      "tool": "fetch_article",
+      "status": "ok",
+      "round": 2,
+      "elapsed_ms": 1343,
+      "arguments": "{\"url\": \"https://news.google.com/rss/articles/CBMiigFBVV95cUxPUUNoc0kyTmVXUjZOZ0tCTVlUWFdTRXJleExsMWdfbWp1bVYteE5JQ2NNQmMxQjVtV1hyQ0ozMGxtZkRaSjJJQzNnOWM3TV93OVFkYVdEbUd2bnV5cDJxR0h4YkYxU3JtdXNzYlZVQjNtek0yckc5bjlfMHFYbW5GWFY1aGwwZkM1QWc\"}",
+      "result": "{\"text\": \"南京公交“小蓝鲸”AI大模型入选交通运输部首批354项典型应用场景 观点新媒体 观点新媒体官方账号 11.30 19:51 关注 观点网讯： 近日，交通运输部公布首批354项“人工智能+交通运输”典型应用场景项目清单，南京公交集团“小蓝鲸”线网优化AI大模型项目入选，对应“智慧出行服务”方向下的“城市公共交通客流智能调度”，任务类型为“创新示范类”。 该项目由南京公交联合蚂蚁集团研发，整合公交刷卡、车载北斗、互联网出行等多源数据，搭建200米网格精度、千万级全域出行OD数据库，形成“需求感知—问题诊断—方案推荐—效果评价”闭环。 据南京市城建集团发布的信息，依托“小蓝鲸大模型”，南京公交运营调度向自动化、标准化转型，日均发班4.66万车次，日均减少空驶里程5300余公里，计划车次完成率、出站准点率双超99%。全网诊断周期由45天压缩至12小时，人工分析成本下降98%，线网重复系数降至2.71。 客流方面，95条对接6号线的相关公交线路日均客流同比提升3.0%。南京公交布设118个招呼站，主城区地铁站公交接驳率提升至92.2%，岱山片区B30路日均客运量较原线路增长60%。 南京公交400余条定制线路涵盖通勤、通学、文旅等，“AI·镜界”等通勤接驳专线高峰断面最大实载率超95%；夫子庙接驳专线累计服务游客超200万人次。 该项目前期已列入交通运输部交通强国建设试点，并入选中国公路学会《2025年度城市交通健康可持续发展案例集》及《2026江苏网络强省建设实践成果》。 免责声明：本文内容与数据由观点根据公开信息整理，不构成投资建议，使用前请核实。\", \"keyword_passages\": [\"南京公交“小蓝鲸”AI大模型入选交通运输部首批354项典型应用场景 观点新媒体 观点新媒体官方账号 11.\", \"30 19:51 关注 观点网讯： 近日，交通运输部公布首批354项“人工智能+交通运输”典型应用场景项目清单，南京公交集团“小蓝鲸”线网优化AI大模型项目入选，对应“智慧出行服务”方向下的“城市公共交通客流智能调度”，任务类型为“创新示范类”。\", \"该项目由南京公交联合蚂蚁集团研发，整合公交刷卡、车载北斗、互联网出行等多源数据，搭建200米网格精度、千万级全域出行OD数据库，形成“需求感知—问题诊断—方案推荐—效果评价”闭环。\", \"据南京市城建集团发布的信息，依托“小蓝鲸大模型”，南京公交运营调度向自动化、标准化转型，日均发班4.\", \"客流方面，95条对接6号线的相关公交线路日均客流同比提升3.\", \"南京公交布设118个招呼站，主城区地铁站公交接驳率提升至92.\", \"南京公交400余条定制线路涵盖通勤、通学、文旅等，“AI·镜界”等通勤接驳专线高峰断面最大实载率超95%；夫子庙接驳专线累计服务游客超200万人次。\", \"该项目前期已列入交通运输部交通强国建设试点，并入选中国公路学会《2025年度城市交通健康可持续发展案例集》及《2026江苏网络强省建设实践成果》。\"], \"evidence_level\": \"article_body\", \"resolved_url\": \"https://finance.sina.cn/stock/estate/2026-11-30/detail-inkappxe9944001.d.html?vt=4\", \"official_links\": [{\"url\": \"https://beian.miit.gov.cn\", \"title\": \"Sina.cn(京ICP证000007)\", \"source_rank\": 1, \"source_label\": \"官方 / 机构原始发布\"}]}"
+    },
+    {
+      "tool": "model_response",
+      "status": "ok",
+      "round": 3,
+      "result": "{\"usage\": {\"total_tokens\": 66265, \"completion_tokens\": 1106, \"prompt_tokens\": 65159, \"prompt_tokens_details\": {\"cached_tokens\": 57920}}, \"requested_tools\": [\"save_digest\"]}"
+    },
+    {
+      "tool": "save_digest",
+      "status": "running",
+      "round": 3,
+      "result": "开始执行工具"
+    },
+    {
+      "tool": "fact_check",
+      "status": "running",
+      "result": "逐条核对摘要事实、发布时间含义与订阅相关性"
+    },
+    {
+      "tool": "fact_check",
+      "status": "error",
+      "result": "{\"rejected\": [\"2: 原文通篇未提及交通场景，所有任务均为家庭/实验室环境下的机器人操作（如放水果、扶正箱子、中继搬运胡萝卜），无任何与交通、自动驾驶、物流、停车等关键词相关的内容；虽属大模型+具身智能，但完全不满足keywords='交通'的要求。\"], \"reviewed\": 3, \"usage\": {\"total_tokens\": 7539, \"completion_tokens\": 437, \"prompt_tokens\": 7102, \"prompt_tokens_details\": {\"cached_tokens\": 0}}}"
+    },
+    {
+      "tool": "save_digest",
+      "status": "error",
+      "round": 3,
+      "elapsed_ms": 10765,
+      "arguments": "{\"items\": [{\"title\": \"美团“红灯停表”单均补时63秒，覆盖1847万笔订单\", \"url\": \"https://www.ithome.com/1/035/807.htm\", \"published_at\": \"2026-12-02T09:27:12+00:00\", \"summary\": \"美团联合多地交管部门上线“红灯停表”功能，通过车路云一体化系统实时接入信号灯数据，在骑手等红灯时自动暂停配送计时，绿灯后恢复；目前已覆盖1847万笔订单，单均补时62秒，试点区域骑手闯红灯率下降超27%。配套AI助手“团宝”还提供等灯提示、绿波通行、逆行识别等五项安全功能，并支持全程免手持语音交互。\", \"relevance\": \"作为开发者，您关注交通领域的大模型应用落地实践；该报道展示了AI智能体与城市交通基础设施（信号灯、车路云）深度协同的真实工程案例，具备可复用的技术接口与调度逻辑。\", \"topic\": \"AI 应用\", \"supporting_quote\": \"“红灯停表”的核心机制是交管部门将路口实时信号灯数据与配送平台打通。骑手在路口停稳等待红灯时，系统自动暂停配送计时，绿灯续行后恢复；订单完结时，累计等灯时长顺延至最晚送达时间，全程无需骑手手动申诉。\"}, {\"title\": \"清华系千诀PoliAct登顶LADDER-Lite，具身智能进入Agentic新阶段\", \"url\": \"https://www.leiphone.com/category/ai/mS9o3cNHf8D5m5Tb.html\", \"published_at\": \"2026-12-02T18:23:00+08:00\", \"summary\": \"清华系具身大脑公司千诀科技研发的机器人操作智能体PoliAct1-Preview，在NVIDIA与INSAIT联合推出的LADDER-Lite长程任务榜单中取得75.7%任务成功率，创当前最高公开成绩；其采用分层Agentic架构，融合任务规划、技能调用与物理反馈闭环，显著提升复杂场景下的连续执行稳定性与异常恢复能力。\", \"relevance\": \"作为开发者，您关注大模型技术在真实物理世界中的工程化落地；该报道详细拆解了Agentic架构在机器人长程任务中的模块设计与系统级实现，为交通场景下的自动驾驶决策、物流调度等高可靠性AI系统提供了可借鉴的分层智能范式。\", \"topic\": \"大模型\", \"supporting_quote\": \"上层的 Agent 负责拆任务、调技能、核对结果，VLA 和 WAM 退到技能层，执行那些不需要反复思考的动作。\"}, {\"title\": \"南京公交“小蓝鲸”AI大模型入选交通运输部首批典型应用场景\", \"url\": \"https://news.google.com/rss/articles/CBMiigFBVV95cUxPUUNoc0kyTmVXUjZOZ0tCTVlUWFdTRXJleExsMWdfbWp1bVYteE5JQ2NNQmMxQjVtV1hyQ0ozMGxtZkRaSjJJQzNnOWM3TV93OVFkYVdEbUd2bnV5cDJxR0h4YkYxU3JtdXNzYlZVQjNtek0yckc5bjlfMHFYbW5GWFY1aGwwZkM1QWc\", \"published_at\": \"2026-11-30T16:30:00+00:00\", \"summary\": \"南京公交集团联合蚂蚁集团研发的“小蓝鲸”线网优化AI大模型入选交通运输部首批354项“人工智能+交通运输”典型应用场景；该模型整合多源出行数据，构建千万级OD数据库，实现客流感知—诊断—推荐—评价闭环，推动日均发班自动化调度，空驶里程日均减少5300公里，人工分析成本下降98%，线网重复系数",
+      "result": "{\"error\": \"Evidence review rejected ONLY these items; replace or omit them: 2: 原文通篇未提及交通场景，所有任务均为家庭/实验室环境下的机器人操作（如放水果、扶正箱子、中继搬运胡萝卜），无任何与交通、自动驾驶、物流、停车等关键词相关的内容；虽属大模型+具身智能，但完全不满足keywords='交通'的要求。\"}"
+    },
+    {
+      "tool": "model_response",
+      "status": "ok",
+      "round": 4,
+      "result": "{\"usage\": {\"total_tokens\": 67172, \"completion_tokens\": 805, \"prompt_tokens\": 66367, \"prompt_tokens_details\": {\"cached_tokens\": 65152}}, \"requested_tools\": [\"save_digest\"]}"
+    },
+    {
+      "tool": "save_digest",
+      "status": "running",
+      "round": 4,
+      "result": "开始执行工具"
+    },
+    {
+      "tool": "save_digest",
+      "status": "error",
+      "round": 4,
+      "elapsed_ms": 0,
+      "arguments": "{\"items\": [{\"title\": \"美团“红灯停表”单均补时63秒，覆盖1847万笔订单\", \"url\": \"https://www.ithome.com/1/035/807.htm\", \"published_at\": \"2026-12-02T09:27:12+00:00\", \"summary\": \"美团联合多地交管部门上线“红灯停表”功能，通过车路云一体化系统实时接入信号灯数据，在骑手等红灯时自动暂停配送计时，绿灯后恢复；目前已覆盖1847万笔订单，单均补时62秒，试点区域骑手闯红灯率下降超27%。配套AI助手“团宝”还提供等灯提示、绿波通行、逆行识别等五项安全功能，并支持全程免手持语音交互。\", \"relevance\": \"作为开发者，您关注交通领域的大模型应用落地实践；该报道展示了AI智能体与城市交通基础设施（信号灯、车路云）深度协同的真实工程案例，具备可复用的技术接口与调度逻辑。\", \"topic\": \"AI 应用\", \"supporting_quote\": \"“红灯停表”的核心机制是交管部门将路口实时信号灯数据与配送平台打通。骑手在路口停稳等待红灯时，系统自动暂停配送计时，绿灯续行后恢复；订单完结时，累计等灯时长顺延至最晚送达时间，全程无需骑手手动申诉。\"}, {\"title\": \"南京公交“小蓝鲸”AI大模型入选交通运输部首批典型应用场景\", \"url\": \"https://news.google.com/rss/articles/CBMiigFBVV95cUxPUUNoc0kyTmVXUjZOZ0tCTVlUWFdTRXJleExsMWdfbWp1bVYteE5JQ2NNQmMxQjVtV1hyQ0ozMGxtZkRaSjJJQzNnOWM3TV93OVFkYVdEbUd2bnV5cDJxR0h4YkYxU3JtdXNzYlZVQjNtek0yckc5bjlfMHFYbW5GWFY1aGwwZkM1QWc\", \"published_at\": \"2026-11-30T16:30:00+00:00\", \"summary\": \"南京公交集团联合蚂蚁集团研发的“小蓝鲸”线网优化AI大模型入选交通运输部首批354项“人工智能+交通运输”典型应用场景；该模型整合多源出行数据，构建千万级OD数据库，实现客流感知—诊断—推荐—评价闭环，推动日均发班自动化调度，空驶里程日均减少5300公里，人工分析成本下降98%，线网重复系数降至2.71。\", \"relevance\": \"作为开发者，您关注交通领域大模型的实际部署成效与数据闭环设计；该案例展示了面向城市公共交通的垂直大模型如何融合刷卡、北斗、互联网等异构数据，构建可量化、可迭代的智能调度系统，具备明确的API接口与效果评估体系。\", \"topic\": \"大模型\", \"supporting_quote\": \"该项目由南京公交联合蚂蚁集团研发，整合公交刷卡、车载北斗、互联网出行等多源数据，搭建200米网格精度、千万级全域出行OD数据库，形成“需求感知—问题诊断—方案推荐—效果评价”闭环。\"}]}",
+      "result": "{\"error\": \"Only 2/3. Continue searching: expand to 7 days\"}"
+    },
+    {
+      "tool": "model_response",
+      "status": "ok",
+      "round": 5,
+      "result": "{\"usage\": {\"total_tokens\": 67290, \"completion_tokens\": 86, \"prompt_tokens\": 67204, \"prompt_tokens_details\": {\"cached_tokens\": 66304}}, \"requested_tools\": [\"search_news\", \"search_news\", \"search_news\"]}"
+    },
+    {
+      "tool": "search_news",
+      "status": "running",
+      "round": 5,
+      "result": "开始执行工具"
+    },
+    {
+      "tool": "hydrate",
+      "status": "ok",
+      "result": "自动补读 6 条候选正文"
+    },
+    {
+      "tool": "search_news",
+      "status": "ok",
+      "round": 5,
+      "elapsed_ms": 20218,
+      "arguments": "{\"query\": \"交通 大模型\", \"days\": 7}",
+      "result": "{\"items\": [{\"title\": \"南京公交“小蓝鲸”AI大模型入选交通运输部首批354项典型应用场景 - 新浪财经\", \"url\": \"https://news.google.com/rss/articles/CBMiigFBVV95cUxPUUNoc0kyTmVXUjZOZ0tCTVlUWFdTRXJleExsMWdfbWp1bVYteE5JQ2NNQmMxQjVtV1hyQ0ozMGxtZkRaSjJJQzNnOWM3TV93OVFkYVdEbUd2bnV5cDJxR0h4YkYxU3JtdXNzYlZVQjNtek0yckc5bjlfMHFYbW5GWFY1aGwwZkM1QWc?oc=5\", \"published_at\": \"2026-11-30T16:30:00+00:00\", \"excerpt\": \"南京公交“小蓝鲸”AI大模型入选交通运输部首批354项典型应用场景 新浪财经\", \"source_name\": \"\\\"交通 大模型 when:7d\\\" - Google 新闻\", \"source_rank\": 3, \"source_label\": \"媒体 / 其他来源\", \"evidence_level\": \"article_body\", \"outside_24h\": true, \"previously_sent\": false, \"keyword_match\": true, \"topic_match\": true, \"resolved_url\": \"https://finance.sina.cn/stock/estate/2026-11-30/detail-inkappxe9944001.d.html?vt=4\"}, {\"title\": \"从“南京试点”到“全国示范”：“小蓝鲸”AI大模型如何重塑城市公交线网？ - Sohu\", \"url\": \"https://news.google.com/rss/articles/CBMiiAFBVV95cUxPcWtzakNqMmRwNE9CZ3gxNm1GZzhOWmpFOEE5NFFUMFhkc20yV0I2Mm9kTlduZXZFWXNMcngzVmh3b0h0UURiMGRyTXBtSEtoclYzc29WNTBDbkxnSlFscXNNd3E5ZmdodjJ3elRyUWg2NmJDUnQ4OUxYZjVySmFPcUlhZWlrU012?oc=5\", \"published_at\": \"2026-12-01T07:03:00+00:00\", \"excerpt\": \"从“南京试点”到“全国示范”：“小蓝鲸”AI大模型如何重塑城市公交线网？ Sohu\", \"source_name\": \"\\\"交通 大模型 when:7d\\\" - Google 新闻\", \"source_rank\": 3, \"source_label\": \"媒体 / 其他来源\", \"evidence_level\": \"article_body\", \"outside_24h\": true, \"previously_sent\": false, \"keyword_match\": true, \"topic_match\": true, \"resolved_url\": \"https://m.sohu.com/a/1108848088_539687?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334\"}, {\"title\": \"中国移动协同创新基地成渝区域中心交通物流 AI 识别能力亮相大赛 - 人工智能\", \"url\": \"https://news.google.com/rss/articles/CBMiUkFVX3lxTE9IbUJoazhxNTc3R0llTE8zb0Z2REhHMHFiN1hOSU5VTmMzdUpTLXF1TmU4STlLUEpsbldQY1BBQ1BsUVBVSGlzci0tbFU1UHNUdUE?oc=5\", \"published_at\": \"2026-12-01T03:43:00+00:00\", \"excerpt\": \"中国移动协同创新基地成渝区域中心交通物流 AI 识别能力亮相大赛 人工智能\", \"source_name\": \"\\\"交通 大模型 when:7d\\\" - Google 新闻\", \"source_rank\": 3, \"source_label\": \"媒体 / 其他来源\", \"evidence_level\": \"headline_only\", \"outside_24h\": true, \"previously_sent\": false, \"keyword_match\": true, \"topic_match\": false}, {\"title\": \"成都新添“国字号”创新平台：低空物流创新中心正式挂牌运行 - 赛文交通网\", \"url\": \"https://news.google.com/rss/articles/CBMiY0FVX3lxTE1WUk9zR2UxUDh3WGJ0TTJuZWpUX0twd005bC13VmNxa2pwZEs5M2MwczI5cFI2WVZYd3I4bHF2a0Q3bmFTZ21vN3ZuWjZQVmxsTzE1Y2pfVC1kQmNlbnpXcEhITQ?oc=5\", \"published_at\": \"2026-12-01T01:53:41+00:00\", \"excerpt\": \"成都新添“国字号”创新平台：低空物流创新中心正式挂牌运行 赛文交通网\", \"source_name\": \"\\\"交通 大模型 when:7d\\\" - Google 新闻\", \"source_rank\": 3, \"source_label\": \"媒体 / 其他来源\", \"evidence_level\": \"headline_only\", \"outside_24h\": true, \"previously_sent\": false, \"keyword_match\": true, \"topic_match\": false}, {\"title\": \"以小搏大，同量级模型双双第一！九科信息携手西安交通大学登榜OSWorld - Sohu\", \"url\": \"https://news.google.com/rss/articles/CBMiUkFVX3lxTE9hcmhkdVlXVnpJcHFBMFp0SHBybjk4Qm4tZktqT3hCZnA4REJNRlVGRkJFaFVScEJMS3J4TGRhT2xycWVNbWtuLVBUTnl4VWJRblE?oc=5\", \"published_at\": \"2026-12-02T02:32:31+00:00\", \"excerpt\": \"以小搏大，同量级模型双双第一！九科信息携手西安交通大学登榜OSWorld Sohu\", \"source_name\": \"\\\"交通 大模型 when:7d\\\" - Google 新闻\", \"source_rank\": 3, \"source_label\": \"媒体 / 其他来源\", \"evidence_level\": \"headline_only\", \"outside_24h\": false, \"previously_sent\": false, \"keyword_match\": true, \"topic_match\": false}, {\"title\": \"他们正在把关于路的奇思妙想 变成杭州立体交通的现实图景 - 杭州网\", \"url\": \"https://news.google.com/rss/articles/CBMiggFBVV95cUxQeU5IMDVoOWhIUmw0Mm5hblRQcU1BM2V6TlIwdU1KRktjRkZVYjdELVF0QW40UkZWMDFaUnhJRWstNm12SDRwbkItZVBNQXVXZjRzM1lZN3hNUDVyOUxWbnAtZ0dxTmJqcTFzZmRPWXJ5QmxLLUtZeG1rSVZ0ZUx0N05R?oc=5\", \"published_at\": \"2026-12-02T00:53:23+00:00\", \"excerpt\": \"他们正在把关于路的奇思妙想 变成杭州立体交通的现实图景 杭州网\", \"source_name\": \"\\\"交通 大模型 when:7d\\\" - Google 新闻\", \"source_rank\": 3, \"source_label\": \"媒体 / 其他来源\", \"evidence_level\": \"headline_only\", \"outside_24h\": false, \"previously_sent\": false, \"keyword_match\": true, \"topic_match\": false}, {\"title\": \"上海交通大学携手香港理工大学共建语言科学联合研究院 - Sohu\", \"url\": \"https://news.google.com/rss/articles/CBMiiAFBVV95cUxOV01ycVYtMmZjZWdJaEhOTVRCWUszYzh2ZWdITVFrRktpVEFiSjZuYnprazcxYkdNeUtYX215VndKd0lVd19rdWZrVjRUT2pKLTUycDBZa2hHRnpCRmJPSENuSHI1RzJ1dVltWWNjb1M5Y3R3cTR3aWxrZGtQcXFVcVNEMktlTEFU?oc=5\", \"published_a"
+    },
+    {
+      "tool": "search_news",
+      "status": "running",
+      "round": 5,
+      "result": "开始执行工具"
+    },
+    {
+      "tool": "hydrate",
+      "status": "ok",
+      "result": "自动补读 8 条候选正文"
+    },
+    {
+      "tool": "search_news",
+      "status": "ok",
+      "round": 5,
+      "elapsed_ms": 23641,
+      "arguments": "{\"query\": \"自动驾驶 大模型\", \"days\": 7}",
+      "result": "{\"items\": [{\"title\": \"自动驾驶大模型的六个问题，小米想明白了什么？深入解读小米自驾团队最新技术报告DriveFoundry - 新浪新闻_手机新浪网\", \"url\": \"https://news.google.com/rss/articles/CBMickFVX3lxTE9yNF9ZX1VFVHdoX2VrbUtHRVQyTy1hNkdEa1JYNHMwR2FqZy03dnpOSE40MjJXTkJnZF9NbUFrS0JBRllVeXRlOWFJbVNiNHplOUpfTEJDbHBJaFRxSnJiNFJhTVp3UHJEbnJBNTFZc25kQQ?oc=5\", \"published_at\": \"2026-12-01T10:49:09+00:00\", \"excerpt\": \"自动驾驶大模型的六个问题，小米想明白了什么？深入解读小米自驾团队最新技术报告DriveFoundry 新浪新闻_手机新浪网\", \"source_name\": \"\\\"自动驾驶 大模型 when:7d\\\" - Google 新闻\", \"source_rank\": 3, \"source_label\": \"媒体 / 其他来源\", \"evidence_level\": \"article_body\", \"outside_24h\": true, \"previously_sent\": false, \"keyword_match\": true, \"topic_match\": true, \"resolved_url\": \"https://news.sina.cn/ai/2026-12-01/detail-inkarsvy2936960.d.html\"}, {\"title\": \"文远知行取得自动驾驶OTA国际安全认证，出海再添合规筹码 - Sohu\", \"url\": \"https://news.google.com/rss/articles/CBMiUkFVX3lxTE84TlR6QnRKWjJnanBfbW1qMFNLbVpvTDc2ZnNYOVpNX2FhN2tiRXlfYUtUbGpQSTlsTG5WSWdtdERQQmowc1BDb1FmV2JoTTE1VXc?oc=5\", \"published_at\": \"2026-12-01T09:11:45+00:00\", \"excerpt\": \"文远知行取得自动驾驶OTA国际安全认证，出海再添合规筹码 Sohu\", \"source_name\": \"\\\"自动驾驶 大模型 when:7d\\\" - Google 新闻\", \"source_rank\": 3, \"source_label\": \"媒体 / 其他来源\", \"evidence_level\": \"article_body\", \"outside_24h\": true, \"previously_sent\": false, \"keyword_match\": true, \"topic_match\": false, \"resolved_url\": \"https://www.sohu.com/a/1108913187_161795\"}, {\"title\": \"千里科技董事长印奇：自动驾驶将是物理世界最先实现规模化的入口 - 东方财富\", \"url\": \"https://news.google.com/rss/articles/CBMiYEFVX3lxTE11RFVIeTF1ZEJxRjJNb0VMbGtiR3hzTnVoRVg0ZG9waGdPS2Q3QUZwbnpwb2J6clFUMjhPVjB1NTV3NXBYWGNrYVNsUFlHZWl1NUJybnJ6Y3lwd2NWVUQ3aw?oc=5\", \"published_at\": \"2026-11-29T13:52:00+00:00\", \"excerpt\": \"千里科技董事长印奇：自动驾驶将是物理世界最先实现规模化的入口 东方财富\", \"source_name\": \"\\\"自动驾驶 大模型 when:7d\\\" - Google 新闻\", \"source_rank\": 3, \"source_label\": \"媒体 / 其他来源\", \"evidence_level\": \"headline_only\", \"outside_24h\": true, \"previously_sent\": false, \"keyword_match\": true, \"topic_match\": false}, {\"title\": \"AI数据治理能力边界与落地验证：从自动驾驶到人工审核 - CSDN\", \"url\": \"https://news.google.com/rss/articles/CBMiX0FVX3lxTE9XMUtsOVM5Y2VGTkxMZ2xYZXlZY2gteXpOYTFRTTZXbWlEVVRWcXAxS2pLWlpqYnRJaXIyd0VaNWw5bmZiOEVkV0UxYXNtNTB0azZIYTZNWEJjM0JNVzVB?oc=5\", \"published_at\": \"2026-11-29T06:46:50+00:00\", \"excerpt\": \"AI数据治理能力边界与落地验证：从自动驾驶到人工审核 CSDN\", \"source_name\": \"\\\"自动驾驶 大模型 when:7d\\\" - Google 新闻\", \"source_rank\": 3, \"source_label\": \"媒体 / 其他来源\", \"evidence_level\": \"headline_only\", \"outside_24h\": true, \"previously_sent\": false, \"keyword_match\": true, \"topic_match\": false}, {\"title\": \"NeurIPS 2026 ｜AutoVLA-D让自动驾驶VLA重回第一章：北航清华滴滴联合探索轨迹模仿学习的目标应该是什么？ - Sohu\", \"url\": \"https://news.google.com/rss/articles/CBMiiAFBVV95cUxQRkFwTTRPSHFKN05fYUhTb0VuQmZOMlRiRzdWRHh0aFdRTkljSGJxeUxtajg0a1hHV1FTR2FtV3F1czVqZ1QtNjJhTEZmT2NBeUFSYmlZWnk3czZqQmV1cG1ERkR5elRxV25kN1JZbjdxSzZVeEhuMzZUNENBV0dyQ2VtWUFNMjZf?oc=5\", \"published_at\": \"2026-11-27T05:48:35+00:00\", \"excerpt\": \"NeurIPS 2026 ｜AutoVLA-D让自动驾驶VLA重回第一章：北航清华滴滴联合探索轨迹模仿学习的目标应该是什么？ Sohu\", \"source_name\": \"\\\"自动驾驶 大模型 when:7d\\\" - Google 新闻\", \"source_rank\": 3, \"source_label\": \"媒体 / 其他来源\", \"evidence_level\": \"headline_only\", \"outside_24h\": true, \"previously_sent\": false, \"keyword_match\": true, \"topic_match\": false}, {\"title\": \"千里科技董事长印奇：智驾下半场，关键在于基座模型 - 中国基金报\", \"url\": \"https://news.google.com/rss/articles/CBMiekFVX3lxTFBOMW05UGNvYThvNXFualpMQXlBS2hwWkdVS0NyOWhKa1MxaWtGdGdleGFhVG9tU0FKbEY3UDJxSTZDOTlGTlNUcTBvMXR4NnFUSk1Bd21UZ3hudk5IT05Kd1ZTZWdROG93T0tsNEswbzlhWWxHUkU4MVVB?oc=5\", \"published_at\": \"2026-12-02T06:16:00+00:00\", \"excerpt\": \"千里科技董事长印奇：智驾下半场，关键在于基座模型 中国基金报\", \"source_name\": \"\\\"自动驾驶 大模型 when:7d\\\" - Google 新闻\", \"source_rank\": 3, \"source_label\": \"媒体 / 其他来源\", \"evidence_level\": \"headline_only\", \"outside_24h\": false, \"previously_sent\": false, \"keyword_match\": true, \"topic_match\": false}, {\"title\": \"小米开源最新智驾模型！核心技术团队领衔，小模型搞定复杂场景 - 汽车之家\", \"url\": \"https://news.google.com/rss/articles/CBMiXkFVX3lxTFBiNGw1YWNGMzdBbGhoaENUMlFQbWRGMDZ0RXlBYUxHcGRtZ0V5NnRLV3JTQ2RwNnFqRlZUTHJmeDJVSDVDQXFBQnRTS3dnVklHSGxhVnJpLXl2SGllTkE?oc=5\", \"published_at\": \"2026-11-28T16:18:50+00:00\", \"excerpt\": \"小米开源最新智驾模型！核心技术团队"
+    },
+    {
+      "tool": "search_news",
+      "status": "running",
+      "round": 5,
+      "result": "开始执行工具"
+    },
+    {
+      "tool": "hydrate",
+      "status": "ok",
+      "result": "自动补读 10 条候选正文"
+    },
+    {
+      "tool": "search_news",
+      "status": "ok",
+      "round": 5,
+      "elapsed_ms": 26639,
+      "arguments": "{\"query\": \"物流 大模型\", \"days\": 7}",
+      "result": "{\"items\": [{\"title\": \"对话上汽大通练朝春：模型、认知和法规升级将加速无人物流车发展 - 新京报\", \"url\": \"https://news.google.com/rss/articles/CBMiZEFVX3lxTE1oSjFtX1dqbm9mcUJ6UU9OWmNHcFF1eGJCYmtMeDRUQWhFNDJQQzY3a1hrN0hSZDdvYjFkSURuaVc0TE4xY2xvN1JUNmNieWlMdVFVTEEyNmo4YXBRb2Q4MEEwZDU?oc=5\", \"published_at\": \"2026-12-01T12:34:00+00:00\", \"excerpt\": \"对话上汽大通练朝春：模型、认知和法规升级将加速无人物流车发展 新京报\", \"source_name\": \"\\\"物流 大模型 when:7d\\\" - Google 新闻\", \"source_rank\": 3, \"source_label\": \"媒体 / 其他来源\", \"evidence_level\": \"article_body\", \"outside_24h\": true, \"previously_sent\": false, \"keyword_match\": true, \"topic_match\": false, \"resolved_url\": \"https://www.bjnews.com.cn/detail/1796128486168882.html\"}, {\"title\": \"年包裹量逼近2000亿，机器人能批量接管物流分拣线吗？ - 机器人大讲堂\", \"url\": \"https://news.google.com/rss/articles/CBMiTkFVX3lxTE9iZXg3RnhJSkpZeFJ6ZFZmRlh6SFQ2TlZjLWJ1SzJqR1dBWnFhemdodjByTEhubGtrYUl6bExTM3VSYmhXSWloOS03ekZqZw?oc=5\", \"published_at\": \"2026-12-01T09:38:41+00:00\", \"excerpt\": \"年包裹量逼近2000亿，机器人能批量接管物流分拣线吗？ 机器人大讲堂\", \"source_name\": \"\\\"物流 大模型 when:7d\\\" - Google 新闻\", \"source_rank\": 3, \"source_label\": \"媒体 / 其他来源\", \"evidence_level\": \"headline_only\", \"outside_24h\": true, \"previously_sent\": false, \"keyword_match\": true, \"topic_match\": false}, {\"title\": \"中国移动协同创新基地成渝区域中心交通物流 AI 识别能力亮相大赛 - CSDN\", \"url\": \"https://news.google.com/rss/articles/CBMiXkFVX3lxTE9JakhEVDhhdHZibkNObTk3Vnk5ZjhDRlpDUUtJeVl5NWJfQkp3QXdaQW1JVGpjeC1LQnZCTVVmUTF1RUZNQXFFUG1IaEdrV3hhTDUzTmxoMFpvYTdQMUE?oc=5\", \"published_at\": \"2026-12-01T06:44:43+00:00\", \"excerpt\": \"中国移动协同创新基地成渝区域中心交通物流 AI 识别能力亮相大赛 CSDN\", \"source_name\": \"\\\"物流 大模型 when:7d\\\" - Google 新闻\", \"source_rank\": 3, \"source_label\": \"媒体 / 其他来源\", \"evidence_level\": \"article_body\", \"outside_24h\": true, \"previously_sent\": false, \"keyword_match\": true, \"topic_match\": false, \"resolved_url\": \"https://www.csdn.net/article/2026-12-01/171720241\"}, {\"title\": \"新华语典·“典”赞中国｜从“物流之都”到“虚拟海港”：解码临沂商城的开放跃迁 - 新华网\", \"url\": \"https://news.google.com/rss/articles/CBMid0FVX3lxTE8yV1ZaeFNDX1VSUk00LWl4Q0p0dHg2T01GNE1LZnNQTWNnNXg5SEZfaVFvTlROTFBtd2xhc0xRb0lEMl9ZLWlQaldrbDdOZEk4bjRRSEM4SE5UenZtamw1TjIyRXVDLW1uNVUxbDlCSTF0SFctYWw4?oc=5\", \"published_at\": \"2026-12-01T05:39:33+00:00\", \"excerpt\": \"新华语典·“典”赞中国｜从“物流之都”到“虚拟海港”：解码临沂商城的开放跃迁 新华网\", \"source_name\": \"\\\"物流 大模型 when:7d\\\" - Google 新闻\", \"source_rank\": 3, \"source_label\": \"媒体 / 其他来源\", \"evidence_level\": \"headline_only\", \"outside_24h\": true, \"previously_sent\": false, \"keyword_match\": true, \"topic_match\": false}, {\"title\": \"成都新添“国字号”创新平台：低空物流创新中心正式挂牌运行 - 赛文交通网\", \"url\": \"https://news.google.com/rss/articles/CBMiY0FVX3lxTE1WUk9zR2UxUDh3WGJ0TTJuZWpUX0twd005bC13VmNxa2pwZEs5M2MwczI5cFI2WVZYd3I4bHF2a0Q3bmFTZ21vN3ZuWjZQVmxsTzE1Y2pfVC1kQmNlbnpXcEhITQ?oc=5\", \"published_at\": \"2026-12-01T01:53:41+00:00\", \"excerpt\": \"成都新添“国字号”创新平台：低空物流创新中心正式挂牌运行 赛文交通网\", \"source_name\": \"\\\"物流 大模型 when:7d\\\" - Google 新闻\", \"source_rank\": 3, \"source_label\": \"媒体 / 其他来源\", \"evidence_level\": \"headline_only\", \"outside_24h\": true, \"previously_sent\": false, \"keyword_match\": true, \"topic_match\": false}, {\"title\": \"智能物流、养老照护、工程施工……11项AI场景需求在中关村这场活动中集中对接 - 国际科技创新中心\", \"url\": \"https://news.google.com/rss/articles/CBMicEFVX3lxTE5iYWZGY1g5RDF6QzFSbkZtTGtwZEtuME1Ic1FYSTR5dzlhSndWQ25GUHYzSm9IZnpRN2IwVnhrdEEwMWlSMU82QV9LYUF0ZXU3MlZDcG5xRk5wb2I4ZmFKOWF4WW5YYTdaeDI4NUQ5eWY?oc=5\", \"published_at\": \"2026-11-30T02:35:43+00:00\", \"excerpt\": \"智能物流、养老照护、工程施工……11项AI场景需求在中关村这场活动中集中对接 国际科技创新中心\", \"source_name\": \"\\\"物流 大模型 when:7d\\\" - Google 新闻\", \"source_rank\": 3, \"source_label\": \"媒体 / 其他来源\", \"evidence_level\": \"headline_only\", \"outside_24h\": true, \"previously_sent\": false, \"keyword_match\": true, \"topic_match\": false}, {\"title\": \"智慧物流装备展区亮相第四届陆海新通道国际物流博览会 - www.bitauto.com\", \"url\": \"https://news.google.com/rss/articles/CBMiY0FVX3lxTFBveWdZY3Y4S1pvWXVYbUpSeU1hV2ItT2hZMk01VUV1UE95MDZyTDlnamliQ0Z0YWZmOU1XZzgwN3NPRkNkZlphMG45ZlZZWlVrLWwtOTV0VE1fTFVzU0R6YVkxaw?oc=5\", \"published_at\": \"2026-11-30T01:54:40+00:00\", \"excerpt\": \"智慧物流装备展区亮相第四届陆海新通道国际物流博览会 www.bitauto.com\", \"source_name\": \"\\\"物流 大模型 when:7d\\\" - Google 新闻\", \"source_rank\": 3, \"source_label\": \"媒体 /"
+    },
+    {
+      "tool": "model_response",
+      "status": "ok",
+      "round": 6,
+      "result": "{\"usage\": {\"total_tokens\": 78525, \"completion_tokens\": 97, \"prompt_tokens\": 78428, \"prompt_tokens_details\": {\"cached_tokens\": 0}}, \"requested_tools\": [\"fetch_article\", \"fetch_article\"]}"
+    },
+    {
+      "tool": "fetch_article",
+      "status": "running",
+      "round": 6,
+      "result": "开始执行工具"
+    },
+    {
+      "tool": "fetch_article",
+      "status": "ok",
+      "round": 6,
+      "elapsed_ms": 203,
+      "arguments": "{\"url\": \"https://news.sina.cn/ai/2026-12-01/detail-inkarsvy2936960.d.html\"}",
+      "result": "{\"text\": \"自动驾驶大模型的六个问题，小米想明白了什么？深入解读小米自驾团队最新技术报告DriveFoundry 微资讯 12.01 18:45 关注 车上做决定和车下改模型，可以沿着同一条记录往回查 自动驾驶有两项绕不开的约束。训练时，真正暴露系统能力边界的驾驶经验稀少，发现、标注和复核一次都要付出成本。开车时，每个决策都有时限，模型必须在有限的算力下选定动作。两项约束指向同一个问题： 怎样从一次关键经验里学到可复用的判断，又怎样在下一次需要时，以足够低的成本用上它？ 小米汽车在 DriveFoundry 技术报告里，把一次驾驶决策的损失拆成了两部分：一是模型没有提出足够好的走法，二是好走法已经在候选里，系统却选了另一条。这个区分同时影响两项工程决策：车上该把下一份算力用来补充场景证据、重新规划，还是用来核查已有轨迹的后果？车下回收这段数据以后，该补一种遗漏的行为，还是纠正一次错误的评分？ 沿着这条线，六个问题可以放在一起看。训练时，五项任务为什么共享同一套大模型权重，因果监督怎样影响动作？开车时，怎样分清候选生成和选择各自出了什么问题，世界预测能给评分补什么信息，什么时候值得多算一步？回到训练端，一次失败又该变成什么样的数据？ 一、模型怎样学 1. VLA 的多项能力为什么要共享权重？车上跳过某项推理，训练收益还在吗？ 以 NVIDIA 的 Alpamayo-R1 为例，它采用视觉语言骨干和专门的动作 expert 生成轨迹。小米的 Xiaomi-Drive-o1 让感知、因果分析、动作规划、世界预测和价值评估五项任务共享同一套大模型骨干参数，联合训练 。各任务通过自己的查询、适配器和输出头处理不同输入输出。架构选择背后的实际问题是：训练时，因果分析等任务更新的，正是快速规划会用到的那套权重。那么在车上省去显式分析步骤以后，规划能保留多少收益？ 五项任务共用骨干参数，保留各自的任务接口。 θ 是共享权重。辅助任务梯度与快速路径损失梯度方向一致时，小步更新可局部降低快速路径损失。 报告用一个固定推理路径的实验回答了这个问题。在 0.8B 模型上，保持快速路径和 token 用量相同，联合训练使 5 秒预测中六条候选轨迹的最小平均位移误差从 1.93 米降至 0.89 米，下降约 54% 。同组闭环仿真的近距离接触率也从 43.6% 降至 30.8%。共享权重由此有了可检验的工程意义： 训练时教得更充分，收益可以留在车上原有的快速路径里。 2. 因果推理怎样证明自己改变了驾驶动作？ 把场景证据和驾驶理由联系起来，已有 VLA 工作做过。DriveFoundry 选择了一种更直接的检验方法： 让两个场景看起来尽量相似，只改变足以影响决策的关键事实，再看车会不会跟着改变走法。 同样是施工护栏，摆在路边和侵入本车道，对提前变道的要求不同；同样是前车静止，排队与故障占道，对等待和绕行的要求也不同。认对物体之后，模型仍然需要判断这个物体对当前动作究竟意味着什么。 施工与临时停车的相似正负例展示了关键事实、因果链与动作的对应。 改变场景因素后，分别检验某个动作的可行性和两个候选的相对价值发生了多大变化。 在两组各 200 段的专项测试中，加入因果链后，施工场景的决策 F1 从 68.5% 升至 89.0% ，静止车辆场景从 57.0% 升至 82.5% 。后一组的整段通过率也从 45.5% 升至 73.5% 。这个结果把“理解了原因”落实到具体行为上：模型能否在该等的时候等，在该绕的时候足够早地开始绕。 二、车在现场怎样选 3. 一次错误决策，到底是没有提出好方案，还是有了好方案却没选中？ 候选轨迹生成和评分在行业里已有成熟的研究路线，Hydra-MDP 就用人类驾驶与规则教师提供的信号评估多种走法。DriveFoundry 值得关注的地方，是它把这一区分贯穿到了车上推理和车下纠错。报告的式（10）把一次决策的价值损失拆成两项： 最优可行动作与候选集中最佳动作的差距，以及候选集中最佳动作与最终所选动作的差距。 同一场景下比较让行与通行，并将候选及其后果接入数据与模型学习流程。 第一项是最好可行动作与最佳候选的价值差，第二项是最佳候选与实际所选动作的价值差。 这直接决定了系统下一步该做什么。候选里缺少提前绕行的方案，继续给现有轨迹打分也找不回它，系统需要补充场景证据、重新规划。若合理的绕行轨迹已经存在，却排在一条危险轨迹之后，更值得复核的是后果预测和评分。到了车下，同一划分仍然成立：前一种失败需要补行为监督，后一种失败需要检查候选的评价依据。 理解一次失败，首先要保留当时还有哪些走法可选。 4. 世界模型预测的未来，究竟能帮车端做哪个决定？ 加入世界预测后，5 秒已选轨迹的平均位移误差从 1.46 米微升至 1.47 米，同一测试集的碰撞率却从 13.17% 降至 11.40%。为什么轨迹与人类记录的平均距离几乎没变，碰撞指标仍然可以改善？小米此前的技术报告 Discrete-WAM 提供了一个线索。研究者固定当前观测，对自车未来动作施加横向扰动，再测量不同动作条件下未来视觉预测分布的差异，称之为“惊讶度”。在这组实验里，当扰动导致碰撞或驶出道路、规划评分跌至零时，惊讶度明显上升，普通像素误差的变化则更平缓。这个观察意味着， 视觉生成学到的分布里，含有与驾驶后果相关的信息。 惊讶度在这里是风险线索，把它解释成事故概率还需要额外校准。 横向扰动动作后，对照规划评分 PDMS、未来预测的惊讶度和像素差异。 S 是相同视觉观测下，记录动作与扰动动作对应的未来视觉预测分布之间的 KL 散度，数值本身不等于碰撞概率。 DriveFoundry 为这类信息安排了明确的去向。动作模块提出候选轨迹，世界模型预测 沿这条轨迹行驶 会出现的近未来，再把未来视觉表征交给价值模块，帮助评估 同一条轨迹 。轨迹与记录平均相差多远，和它是否在关键时刻留下安全余量，本来就衡量不同的事情。这组结果与“未来信息有助于判断候选后果”的解释一致。 5. 车端多算一步，究竟该算什么，又值不值得算？ 快慢推理已有 AdaThinkDrive 等代表性工作。DriveFoundry 进一步把选择细化到 具体任务的计算价值 。对车道是否被占用判断不清，额外感知和因果分析可以帮助生成新候选；已有两条可行轨迹却难以区分风险，计算预算可以用来预测它们的后果。调度器要估计的是，相对于现在就选定动作，多执行哪一步最可能改善最终选择，以及这份收益能否覆盖新增成本。 调度器根据预期收益和剩余资源选择下一项计算。 调度目标等于追加计算后的估计回报减去立即停止的估计回报，再扣除额外执行成本。 第一问和第五问的答案，来自同一个 0.8B 模型的两组对照。把它们并排看，就能分清训练带来的收益和在线追加计算带来的收益。 联合训练决定了快速路径已经会什么；计算调度决定眼前这次选择还值得补什么。 三、系统怎样从失败中进步 6. 一段 20 秒的驾驶视频，究竟能教给模型什么？如果模型学错了，下一轮该改哪里？ DriveFoundry 的数据闭环，先要从一条训练样本长什么样说起。图 5 展开了一段约 20 秒的路口左转视频。自车先变道进入左转车道，接近路口时减速，等待通行条件合适后完成左转。论文把这段连续过程拆成两条并行的决策时间线：横向上，车辆何时变道、保持车道、开始左转；纵向上，何时调速、让行、转入跟车。关键帧中的车辆、信号灯和道路信息都有编号，可以沿着时间线追到它们分别影响了哪个决定。 一条左转样本的因果标注。按列读，可以从关键帧追到因素编号、横纵向决策和驾驶理由；沿时间轴读，可以看到让行对象和决策依据如何变化。图中时段与因素状态为示意。 读这张图，最值得停下来看的是 第 8–9 秒 。此时信号灯允许左转，两辆对向直行车已经进入路口。标注把绿灯记为 F6，把两辆处于行驶路径上的车记为 F3、F4。这一秒，自车的横向决定是 保持车道 ，纵向决定是 让行 。到第 10–14 秒，横向决定已进入左转阶段，前方另一辆正在右转的车又构成新的让行因素。 同一个左转意图持续了几秒，决定何时能走、该让谁先走的依据却在变化。 图中每个时间条记录一组“因素—决策”关系及其有效时段，底部的自然语言因果链把这些关系还原成可读的驾驶理由。 式（22）把这些标注放回一条完整的“场景—候选”记录中。图 5 展开的是其中的因素—决策关系；记录还把同一场景下的每条候选动作与对应的未来视觉目标、价值评估、可行性标签联系起来。有效标记说明哪些监督可用，来源字段保留了证据出处。实际执行的动作可以用随后观测到的画面监督；未执行候选的后果则需要规则、仿真或人工评审提供依据。 i 对应场景与决策时刻，n 对应该记录中的一个候选，让不同走法的动作、后果和评价各有归属。 同一段经过复核的经验，可以教给模型几种不同的能力。图 5 里，车辆的位置可以用来训练感知，来车是否进入自车路径可以用来训练因果判断，何时让行可以用来训练决策，随后实际驶过的轨迹又能提供动作监督。这与第一问的共享权重对应起来：模型侧，多个任务共同更新一套骨干参数；数据侧，这些任务使用的监督，也能追溯到同一场景、同一时刻的证据。 这样的样本给复盘留下了具体抓手。假设模型在绿灯亮着、对向来车尚未通过时过早起步，团队可以回到出错的那一秒，逐项核查：关键帧里有没有标出对向车辆？它是否被正确标为“处于自车路径上”？这条关系有没有绑定到纵向让行决定，又是否过早失效？核查结果决定下一轮该修目标标注、因素与决策的关联，还是关联持续的时间。 一段视频最值得复用的知识，是哪些事实在什么时刻改变了哪个驾驶决定。 图 18 和式（8"
+    },
+    {
+      "tool": "fetch_article",
+      "status": "running",
+      "round": 6,
+      "result": "开始执行工具"
+    },
+    {
+      "tool": "fetch_article",
+      "status": "ok",
+      "round": 6,
+      "elapsed_ms": 235,
+      "arguments": "{\"url\": \"https://www.bjnews.com.cn/detail/1796128486168882.html\"}",
+      "result": "{\"text\": \"2026广州车展期间，上汽大通旗下大拿RoboVAN（无人物流车）达成万台交付。上汽大通副总经理练朝春在接受新京报贝壳财经采访时表示，无人物流赛道很快将迎来分水岭，短期各家比拼的是算法能力，但中长期方案趋同之后，竞争重心将转向车规级底盘、整车可靠性、全周期运营成本。他认为，行业的规模化需要盈利模型、市场认知及配套法规的持续完善。 上汽大通副总经理练朝春。 受访者供图 无人物流车不是用来替代司机 新京报贝壳财经： 目前大量玩家涌入无人物流城配赛道，在你看来，这个赛道商业化跑通的核心变量是什么？\", \"keyword_passages\": [\"2026广州车展期间，上汽大通旗下大拿RoboVAN（无人物流车）达成万台交付。\", \"上汽大通副总经理练朝春在接受新京报贝壳财经采访时表示，无人物流赛道很快将迎来分水岭，短期各家比拼的是算法能力，但中长期方案趋同之后，竞争重心将转向车规级底盘、整车可靠性、全周期运营成本。\", \"受访者供图 无人物流车不是用来替代司机 新京报贝壳财经： 目前大量玩家涌入无人物流城配赛道，在你看来，这个赛道商业化跑通的核心变量是什么？\"], \"evidence_level\": \"article_body\", \"resolved_url\": \"\", \"official_links\": [{\"url\": \"https://news.baidu.com/ \", \"title\": \"百度\", \"source_rank\": 1, \"source_label\": \"官方 / 机构原始发布\"}, {\"url\": \"http://beian.miit.gov.cn/\", \"title\": \"京ICP备18053894号\", \"source_rank\": 1, \"source_label\": \"官方 / 机构原始发布\"}, {\"url\": \"http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11010102004542/\", \"title\": \"京公网安备11010102004542号\", \"source_rank\": 1, \"source_label\": \"官方 / 机构原始发布\"}]}"
+    },
+    {
+      "tool": "model_response",
+      "status": "ok",
+      "round": 7,
+      "result": "{\"usage\": {\"total_tokens\": 83412, \"completion_tokens\": 1095, \"prompt_tokens\": 82317, \"prompt_tokens_details\": {\"cached_tokens\": 78400}}, \"requested_tools\": [\"save_digest\"]}"
+    },
+    {
+      "tool": "save_digest",
+      "status": "running",
+      "round": 7,
+      "result": "开始执行工具"
+    },
+    {
+      "tool": "fact_check",
+      "status": "running",
+      "result": "逐条核对摘要事实、发布时间含义与订阅相关性"
+    },
+    {
+      "tool": "fact_check",
+      "status": "error",
+      "result": "{\"rejected\": [\"1: 原文未提及大模型、基础模型、语言模型或视觉语言模型；'团宝'仅描述为AI智能体助手，功能列表（等灯提示、逆行识别等）属传统规则或轻量模型范畴，无任何训练方式、参数规模、架构设计等大模型特征依据；车路云一体化系统强调实时数据协同与时延控制，属IoT与边缘计算范畴，非大模型应用。\"], \"reviewed\": 3, \"usage\": {\"total_tokens\": 5877, \"completion_tokens\": 401, \"prompt_tokens\": 5476, \"prompt_tokens_details\": {\"cached_tokens\": 0}}}"
+    },
+    {
+      "tool": "save_digest",
+      "status": "error",
+      "round": 7,
+      "elapsed_ms": 9531,
+      "arguments": "{\"items\": [{\"title\": \"美团“红灯停表”单均补时63秒，覆盖1847万笔订单\", \"url\": \"https://www.ithome.com/1/035/807.htm\", \"published_at\": \"2026-12-02T09:27:12+00:00\", \"summary\": \"美团联合多地交管部门上线“红灯停表”功能，通过车路云一体化系统实时接入信号灯数据，在骑手等红灯时自动暂停配送计时，绿灯后恢复；目前已覆盖1847万笔订单，单均补时62秒，试点区域骑手闯红灯率下降超27%。配套AI助手“团宝”还提供等灯提示、绿波通行、逆行识别等五项安全功能，并支持全程免手持语音交互。\", \"relevance\": \"作为开发者，您关注交通领域的大模型应用落地实践；该报道展示了AI智能体与城市交通基础设施（信号灯、车路云）深度协同的真实工程案例，具备可复用的技术接口与调度逻辑。\", \"topic\": \"AI 应用\", \"supporting_quote\": \"“红灯停表”的核心机制是交管部门将路口实时信号灯数据与配送平台打通。骑手在路口停稳等待红灯时，系统自动暂停配送计时，绿灯续行后恢复；订单完结时，累计等灯时长顺延至最晚送达时间，全程无需骑手手动申诉。\"}, {\"title\": \"南京公交“小蓝鲸”AI大模型入选交通运输部首批典型应用场景\", \"url\": \"https://news.google.com/rss/articles/CBMiigFBVV95cUxPUUNoc0kyTmVXUjZOZ0tCTVlUWFdTRXJleExsMWdfbWp1bVYteE5JQ2NNQmMxQjVtV1hyQ0ozMGxtZkRaSjJJQzNnOWM3TV93OVFkYVdEbUd2bnV5cDJxR0h4YkYxU3JtdXNzYlZVQjNtek0yckc5bjlfMHFYbW5GWFY1aGwwZkM1QWc\", \"published_at\": \"2026-11-30T16:30:00+00:00\", \"summary\": \"南京公交集团联合蚂蚁集团研发的“小蓝鲸”线网优化AI大模型入选交通运输部首批354项“人工智能+交通运输”典型应用场景；该模型整合多源出行数据，构建千万级OD数据库，实现客流感知—诊断—推荐—评价闭环，推动日均发班自动化调度，空驶里程日均减少5300公里，人工分析成本下降98%，线网重复系数降至2.71。\", \"relevance\": \"作为开发者，您关注交通领域大模型的实际部署成效与数据闭环设计；该案例展示了面向城市公共交通的垂直大模型如何融合刷卡、北斗、互联网等异构数据，构建可量化、可迭代的智能调度系统，具备明确的API接口与效果评估体系。\", \"topic\": \"大模型\", \"supporting_quote\": \"该项目由南京公交联合蚂蚁集团研发，整合公交刷卡、车载北斗、互联网出行等多源数据，搭建200米网格精度、千万级全域出行OD数据库，形成“需求感知—问题诊断—方案推荐—效果评价”闭环。\"}, {\"title\": \"小米DriveFoundry详解自动驾驶大模型六大问题\", \"url\": \"https://news.sina.cn/ai/2026-12-01/detail-inkarsvy2936960.d.html\", \"published_at\": \"2026-12-01T10:49:09+00:00\", \"summary\": \"小米自驾团队发布技术报告DriveFoundry，系统拆解自动驾驶大模型训练与推理中的六个核心问题：VLA多任务共享权重的工程收益、因果推理对驾驶动作的直接影响、候选生成与评分失败的归因分离、世界模型预测对风险判断的价值、在线计算调度策略，以及从20秒驾驶视频中",
+      "result": "{\"error\": \"Evidence review rejected ONLY these items; replace or omit them: 1: 原文未提及大模型、基础模型、语言模型或视觉语言模型；'团宝'仅描述为AI智能体助手，功能列表（等灯提示、逆行识别等）属传统规则或轻量模型范畴，无任何训练方式、参数规模、架构设计等大模型特征依据；车路云一体化系统强调实时数据协同与时延控制，属IoT与边缘计算范畴，非大模型应用。\"}"
+    },
+    {
+      "tool": "model_response",
+      "status": "ok",
+      "round": 8,
+      "result": "{\"usage\": {\"total_tokens\": 84557, \"completion_tokens\": 1019, \"prompt_tokens\": 83538, \"prompt_tokens_details\": {\"cached_tokens\": 82304}}, \"requested_tools\": [\"save_digest\"]}"
+    },
+    {
+      "tool": "save_digest",
+      "status": "running",
+      "round": 8,
+      "result": "开始执行工具"
+    },
+    {
+      "tool": "fact_check",
+      "status": "running",
+      "result": "逐条核对摘要事实、发布时间含义与订阅相关性"
+    },
+    {
+      "tool": "fact_check",
+      "status": "error",
+      "result": "{\"rejected\": [\"3: 原文未提及任何大模型、基础模型、语言模型或视觉语言模型；仅泛称‘算法能力’，未说明是否基于大模型，也无模型名称、架构或训练方式等可核验依据，不符合大模型主题要求。\"], \"reviewed\": 3, \"usage\": {\"total_tokens\": 5323, \"completion_tokens\": 376, \"prompt_tokens\": 4947, \"prompt_tokens_details\": {\"cached_tokens\": 0}}}"
+    },
+    {
+      "tool": "save_digest",
+      "status": "error",
+      "round": 8,
+      "elapsed_ms": 8889,
+      "arguments": "{\"items\": [{\"title\": \"南京公交“小蓝鲸”AI大模型入选交通运输部首批典型应用场景\", \"url\": \"https://news.google.com/rss/articles/CBMiigFBVV95cUxPUUNoc0kyTmVXUjZOZ0tCTVlUWFdTRXJleExsMWdfbWp1bVYteE5JQ2NNQmMxQjVtV1hyQ0ozMGxtZkRaSjJJQzNnOWM3TV93OVFkYVdEbUd2bnV5cDJxR0h4YkYxU3JtdXNzYlZVQjNtek0yckc5bjlfMHFYbW5GWFY1aGwwZkM1QWc\", \"published_at\": \"2026-11-30T16:30:00+00:00\", \"summary\": \"南京公交集团联合蚂蚁集团研发的“小蓝鲸”线网优化AI大模型入选交通运输部首批354项“人工智能+交通运输”典型应用场景；该模型整合多源出行数据，构建千万级OD数据库，实现客流感知—诊断—方案推荐—评价闭环，推动日均发班自动化调度，空驶里程日均减少5300公里，人工分析成本下降98%，线网重复系数降至2.71。\", \"relevance\": \"作为开发者，您关注交通领域大模型的实际部署成效与数据闭环设计；该案例展示了面向城市公共交通的垂直大模型如何融合刷卡、北斗、互联网等异构数据，构建可量化、可迭代的智能调度系统，具备明确的API接口与效果评估体系。\", \"topic\": \"大模型\", \"supporting_quote\": \"该项目由南京公交联合蚂蚁集团研发，整合公交刷卡、车载北斗、互联网出行等多源数据，搭建200米网格精度、千万级全域出行OD数据库，形成“需求感知—问题诊断—方案推荐—效果评价”闭环。\"}, {\"title\": \"小米DriveFoundry详解自动驾驶大模型六大问题\", \"url\": \"https://news.sina.cn/ai/2026-12-01/detail-inkarsvy2936960.d.html\", \"published_at\": \"2026-12-01T10:49:09+00:00\", \"summary\": \"小米自驾团队发布技术报告DriveFoundry，系统拆解自动驾驶大模型训练与推理中的六个核心问题：VLA多任务共享权重的工程收益、因果推理对驾驶动作的直接影响、候选生成与评分失败的归因分离、世界模型预测对风险判断的价值、在线计算调度策略，以及从20秒驾驶视频中结构化提取多维监督信号的数据闭环机制。\", \"relevance\": \"作为开发者，您关注交通领域大模型的技术细节与系统级设计；该报告提供了端到端智驾大模型在感知、因果、规划、预测、决策全链路的模块化实现方案与可验证实验数据，是面向自动驾驶场景的典型大模型工程范式。\", \"topic\": \"大模型\", \"supporting_quote\": \"车上做决定和车下改模型，可以沿着同一条记录往回查：当时看到了什么，提出过哪些走法，最后为什么选了这一条。\"}, {\"title\": \"上汽大通万台无人物流车交付，练朝春谈算法、底盘与运营闭环\", \"url\": \"https://www.bjnews.com.cn/detail/1796128486168882.html\", \"published_at\": \"2026-12-01T12:34:00+00:00\", \"summary\": \"上汽大通旗下大拿RoboVAN无人物流车达成万台交付；副总经理练朝春指出，当前竞争焦点是算法能力，但中长期将转向车规级底盘、整车可靠性与全周期运营成本；行业规模化需盈利模型、市场认知与配套法规协同完善，强调无人物流车并非替代司机，而是提升人车协同效率。\", \"relevance\": ",
+      "result": "{\"error\": \"Evidence review rejected ONLY these items; replace or omit them: 3: 原文未提及任何大模型、基础模型、语言模型或视觉语言模型；仅泛称‘算法能力’，未说明是否基于大模型，也无模型名称、架构或训练方式等可核验依据，不符合大模型主题要求。\"}"
+    },
+    {
+      "tool": "model_response",
+      "status": "ok",
+      "round": 9,
+      "result": "{\"usage\": {\"total_tokens\": 85405, \"completion_tokens\": 759, \"prompt_tokens\": 84646, \"prompt_tokens_details\": {\"cached_tokens\": 83520}}, \"requested_tools\": [\"save_digest\"]}"
+    },
+    {
+      "tool": "save_digest",
+      "status": "running",
+      "round": 9,
+      "result": "开始执行工具"
+    },
+    {
+      "tool": "save_digest",
+      "status": "error",
+      "round": 9,
+      "elapsed_ms": 0,
+      "arguments": "{\"items\": [{\"title\": \"南京公交“小蓝鲸”AI大模型入选交通运输部首批典型应用场景\", \"url\": \"https://news.google.com/rss/articles/CBMiigFBVV95cUxPUUNoc0kyTmVXUjZOZ0tCTVlUWFdTRXJleExsMWdfbWp1bVYteE5JQ2NNQmMxQjVtV1hyQ0ozMGxtZkRaSjJJQzNnOWM3TV93OVFkYVdEbUd2bnV5cDJxR0h4YkYxU3JtdXNzYlZVQjNtek0yckc5bjlfMHFYbW5GWFY1aGwwZkM1QWc\", \"published_at\": \"2026-11-30T16:30:00+00:00\", \"summary\": \"南京公交集团联合蚂蚁集团研发的“小蓝鲸”线网优化AI大模型入选交通运输部首批354项“人工智能+交通运输”典型应用场景；该模型整合多源出行数据，构建千万级OD数据库，实现客流感知—诊断—推荐—评价闭环，推动日均发班自动化调度，空驶里程日均减少5300公里，人工分析成本下降98%，线网重复系数降至2.71。\", \"relevance\": \"作为开发者，您关注交通领域大模型的实际部署成效与数据闭环设计；该案例展示了面向城市公共交通的垂直大模型如何融合刷卡、北斗、互联网等异构数据，构建可量化、可迭代的智能调度系统，具备明确的API接口与效果评估体系。\", \"topic\": \"大模型\", \"supporting_quote\": \"该项目由南京公交联合蚂蚁集团研发，整合公交刷卡、车载北斗、互联网出行等多源数据，搭建200米网格精度、千万级全域出行OD数据库，形成“需求感知—问题诊断—方案推荐—效果评价”闭环。\"}, {\"title\": \"小米DriveFoundry详解自动驾驶大模型六大问题\", \"url\": \"https://news.sina.cn/ai/2026-12-01/detail-inkarsvy2936960.d.html\", \"published_at\": \"2026-12-01T10:49:09+00:00\", \"summary\": \"小米自驾团队发布技术报告DriveFoundry，系统拆解自动驾驶大模型训练与推理中的六个核心问题：VLA多任务共享权重的工程收益、因果推理对驾驶动作的直接影响、候选生成与评分失败的归因分离、世界模型预测对风险判断的价值、在线计算调度策略，以及从20秒驾驶视频中结构化提取多维监督信号的数据闭环机制。\", \"relevance\": \"作为开发者，您关注交通领域大模型的技术细节与系统级设计；该报告提供了端到端智驾大模型在感知、因果、规划、预测、决策全链路的模块化实现方案与可验证实验数据，是面向自动驾驶场景的典型大模型工程范式。\", \"topic\": \"大模型\", \"supporting_quote\": \"车上做决定和车下改模型，可以沿着同一条记录往回查：当时看到了什么，提出过哪些走法，最后为什么选了这一条。\"}]}",
+      "result": "{\"error\": \"Only 2/3. The search requirements are met, but shortfall_reason is missing. Resend save_digest with the same items plus shortfall_reason in Chinese (at least 15 characters) describing which sources and time window you checked.\"}"
+    },
+    {
+      "tool": "model_response",
+      "status": "ok",
+      "round": 10,
+      "result": "{\"usage\": {\"total_tokens\": 86286, \"completion_tokens\": 815, \"prompt_tokens\": 85471, \"prompt_tokens_details\": {\"cached_tokens\": 84608}}, \"requested_tools\": [\"save_digest\"]}"
+    },
+    {
+      "tool": "save_digest",
+      "status": "running",
+      "round": 10,
+      "result": "开始执行工具"
+    },
+    {
+      "tool": "fact_check",
+      "status": "running",
+      "result": "逐条核对摘要事实、发布时间含义与订阅相关性"
+    },
+    {
+      "tool": "fact_check",
+      "status": "ok",
+      "result": "{\"rejected\": [], \"reviewed\": 2, \"usage\": {\"total_tokens\": 4856, \"completion_tokens\": 297, \"prompt_tokens\": 4559, \"prompt_tokens_details\": {\"cached_tokens\": 512}}}"
+    },
+    {
+      "tool": "save_digest",
+      "status": "ok",
+      "round": 10,
+      "elapsed_ms": 7140,
+      "arguments": "{\"items\": [{\"title\": \"南京公交“小蓝鲸”AI大模型入选交通运输部首批典型应用场景\", \"url\": \"https://news.google.com/rss/articles/CBMiigFBVV95cUxPUUNoc0kyTmVXUjZOZ0tCTVlUWFdTRXJleExsMWdfbWp1bVYteE5JQ2NNQmMxQjVtV1hyQ0ozMGxtZkRaSjJJQzNnOWM3TV93OVFkYVdEbUd2bnV5cDJxR0h4YkYxU3JtdXNzYlZVQjNtek0yckc5bjlfMHFYbW5GWFY1aGwwZkM1QWc\", \"published_at\": \"2026-11-30T16:30:00+00:00\", \"summary\": \"南京公交集团联合蚂蚁集团研发的“小蓝鲸”线网优化AI大模型入选交通运输部首批354项“人工智能+交通运输”典型应用场景；该模型整合多源出行数据，构建千万级OD数据库，实现客流感知—诊断—推荐—评价闭环，推动日均发班自动化调度，空驶里程日均减少5300公里，人工分析成本下降98%，线网重复系数降至2.71。\", \"relevance\": \"作为开发者，您关注交通领域大模型的实际部署成效与数据闭环设计；该案例展示了面向城市公共交通的垂直大模型如何融合刷卡、北斗、互联网等异构数据，构建可量化、可迭代的智能调度系统，具备明确的API接口与效果评估体系。\", \"topic\": \"大模型\", \"supporting_quote\": \"该项目由南京公交联合蚂蚁集团研发，整合公交刷卡、车载北斗、互联网出行等多源数据，搭建200米网格精度、千万级全域出行OD数据库，形成“需求感知—问题诊断—方案推荐—效果评价”闭环。\"}, {\"title\": \"小米DriveFoundry详解自动驾驶大模型六大问题\", \"url\": \"https://news.sina.cn/ai/2026-12-01/detail-inkarsvy2936960.d.html\", \"published_at\": \"2026-12-01T10:49:09+00:00\", \"summary\": \"小米自驾团队发布技术报告DriveFoundry，系统拆解自动驾驶大模型训练与推理中的六个核心问题：VLA多任务共享权重的工程收益、因果推理对驾驶动作的直接影响、候选生成与评分失败的归因分离、世界模型预测对风险判断的价值、在线计算调度策略，以及从20秒驾驶视频中结构化提取多维监督信号的数据闭环机制。\", \"relevance\": \"作为开发者，您关注交通领域大模型的技术细节与系统级设计；该报告提供了端到端智驾大模型在感知、因果、规划、预测、决策全链路的模块化实现方案与可验证实验数据，是面向自动驾驶场景的典型大模型工程范式。\", \"topic\": \"大模型\", \"supporting_quote\": \"车上做决定和车下改模型，可以沿着同一条记录往回查：当时看到了什么，提出过哪些走法，最后为什么选了这一条。\"}], \"shortfall_reason\": \"已查官方（交通运输部）、头部媒体（新浪、新京报）及Google News 7天内全部关键词组合（交通/自动驾驶/物流+大模型），仅获2条严格符合大模型+交通双重条件的高质量报道。\"}",
+      "result": "{\"digest_id\": \"3f16aa21-c2af-4ab4-afab-7992833dc23a\", \"count\": 2}"
+    },
+    {
+      "tool": "model_response",
+      "status": "ok",
+      "round": 11,
+      "result": "{\"usage\": {\"total_tokens\": 86490, \"completion_tokens\": 150, \"prompt_tokens\": 86340, \"prompt_tokens_details\": {\"cached_tokens\": 85440}}, \"requested_tools\": []}"
+    }
+  ],
+  "digest_id": "3f16aa21-c2af-4ab4-afab-7992833dc23a",
+  "items": [
+    {
+      "title": "南京公交“小蓝鲸”AI大模型入选交通运输部典型应用场景",
+      "url": "https://finance.sina.cn/stock/estate/2026-11-30/detail-inkappxe9944001.d.html?vt=4",
+      "published_at": "2026-11-30T16:30:00+00:00",
+      "summary": "南京公交集团与蚂蚁集团联合研发的‘小蓝鲸’线网优化AI大模型入选交通运输部首批354项‘人工智能+交通运输’典型应用场景，对应‘城市公共交通客流智能调度’方向。",
+      "relevance": "该案例是面向城市公共交通调度的垂直领域AI大模型，明确使用‘小蓝鲸AI大模型’命名，整合多源数据构建OD数据库并支撑客流智能调度闭环，符合‘大模型+交通’主题。",
+      "topic": "大模型",
+      "supporting_quote": "该项目由南京公交联合蚂蚁集团研发，整合公交刷卡、车载北斗、互联网出行等多源数据，搭建200米网格精度、千万级全域出行OD数据库，形成“需求感知—问题诊断—方案推荐—效果评价”闭环。",
+      "match_tier": "exact",
+      "source_rank": 3,
+      "source_label": "媒体 / 其他来源",
+      "outside_24h": true,
+      "source_name": "finance.sina.cn",
+      "evidence_level": "article_body"
+    },
+    {
+      "title": "小米DriveFoundry报告详解自动驾驶大模型六大技术问题",
+      "url": "https://news.sina.cn/ai/2026-12-01/detail-inkarsvy2936960.d.html",
+      "published_at": "2026-12-01T10:49:09+00:00",
+      "summary": "小米自驾团队发布DriveFoundry技术报告，提出自动驾驶大模型在多任务共享权重、因果推理验证、候选生成与评分归因、世界模型预测辅助风险判断、在线计算调度及结构化视频监督提取等六方面方法。",
+      "relevance": "该报告聚焦自动驾驶大模型DriveFoundry，明确涉及视觉语言模型（VLA）、共享骨干参数的大模型架构（Xiaomi-Drive-o1）、多任务联合训练及数据闭环设计，属于交通场景下的大模型技术实践。",
+      "topic": "大模型",
+      "supporting_quote": "自动驾驶大模型的六个问题，小米想明白了什么？",
+      "quote_from_source": true,
+      "match_tier": "exact",
+      "source_rank": 3,
+      "source_label": "媒体 / 其他来源",
+      "outside_24h": true,
+      "source_name": "news.sina.cn",
+      "evidence_level": "article_body"
+    }
+  ],
+  "metadata": {
+    "target_count": 3,
+    "actual_count": 2,
+    "missing_count": 1,
+    "shortfall_reason": "已查官方（交通运输部）、头部媒体（新浪、新京报）及Google News 7天内全部关键词组合（交通/自动驾驶/物流+大模型），仅获2条严格符合大模型+交通双重条件的高质量报道。",
+    "shortfall_reason_source": "model",
+    "search_attempts": 6,
+    "window_days": 7,
+    "official_count": 0,
+    "cache_hits": 33,
+    "evidence_reviewed": true,
+    "candidate_pool_size": 228,
+    "pool_used": 40,
+    "official_traced": 0,
+    "source_failures": 0,
+    "sources_checked": 16,
+    "relaxed_count": 0,
+    "exact_count": 2,
+    "hydrated": 10,
+    "funnel": {
+      "seen": 132,
+      "topic_ok": 26,
+      "keyword_ok": 55,
+      "readable": 52
+    }
+  },
+  "delivery": "not_sent",
+  "source_health": [
+    {
+      "name": "Google AI 官方",
+      "ok": 1,
+      "items": 0,
+      "error": "",
+      "elapsed_ms": 16,
+      "checked_at": "2026-12-02T14:39:14.907920+00:00"
+    },
+    {
+      "name": "Google DeepMind 官方",
+      "ok": 1,
+      "items": 2,
+      "error": "",
+      "elapsed_ms": 0,
+      "checked_at": "2026-12-02T14:39:14.890929+00:00"
+    },
+    {
+      "name": "Google News",
+      "ok": 1,
+      "items": 42,
+      "error": "",
+      "elapsed_ms": 5577,
+      "checked_at": "2026-12-02T14:41:19.013162+00:00"
+    },
+    {
+      "name": "Google Research",
+      "ok": 1,
+      "items": 0,
+      "error": "",
+      "elapsed_ms": 31,
+      "checked_at": "2026-12-02T14:39:14.917917+00:00"
+    },
+    {
+      "name": "Hugging Face 技术社区",
+      "ok": 1,
+      "items": 2,
+      "error": "",
+      "elapsed_ms": 0,
+      "checked_at": "2026-12-02T14:39:15.275159+00:00"
+    },
+    {
+      "name": "IT之家",
+      "ok": 1,
+      "items": 59,
+      "error": "",
+      "elapsed_ms": 78,
+      "checked_at": "2026-12-02T14:39:15.793693+00:00"
+    },
+    {
+      "name": "MIT News AI",
+      "ok": 1,
+      "items": 2,
+      "error": "",
+      "elapsed_ms": 16,
+      "checked_at": "2026-12-02T14:39:14.915917+00:00"
+    },
+    {
+      "name": "Microsoft Research",
+      "ok": 1,
+      "items": 0,
+      "error": "",
+      "elapsed_ms": 14,
+      "checked_at": "2026-12-02T14:39:14.921915+00:00"
+    },
+    {
+      "name": "NVIDIA 官方",
+      "ok": 1,
+      "items": 5,
+      "error": "",
+      "elapsed_ms": 14,
+      "checked_at": "2026-12-02T14:39:14.930916+00:00"
+    },
+    {
+      "name": "OpenAI 官方",
+      "ok": 1,
+      "items": 1,
+      "error": "",
+      "elapsed_ms": 16,
+      "checked_at": "2026-12-02T14:39:14.907920+00:00"
+    },
+    {
+      "name": "arXiv AI 预印本",
+      "ok": 1,
+      "items": 0,
+      "error": "",
+      "elapsed_ms": 0,
+      "checked_at": "2026-12-02T14:39:15.275159+00:00"
+    },
+    {
+      "name": "开源中国技术社区",
+      "ok": 1,
+      "items": 16,
+      "error": "",
+      "elapsed_ms": 16,
+      "checked_at": "2026-12-02T14:39:15.277158+00:00"
+    },
+    {
+      "name": "极客公园",
+      "ok": 1,
+      "items": 3,
+      "error": "",
+      "elapsed_ms": 31,
+      "checked_at": "2026-12-02T14:39:15.754692+00:00"
+    },
+    {
+      "name": "爱范儿",
+      "ok": 1,
+      "items": 8,
+      "error": "",
+      "elapsed_ms": 63,
+      "checked_at": "2026-12-02T14:39:15.777696+00:00"
+    },
+    {
+      "name": "量子位",
+      "ok": 1,
+      "items": 6,
+      "error": "",
+      "elapsed_ms": 0,
+      "checked_at": "2026-12-02T14:39:15.715696+00:00"
+    },
+    {
+      "name": "雷峰网",
+      "ok": 1,
+      "items": 15,
+      "error": "",
+      "elapsed_ms": 46,
+      "checked_at": "2026-12-02T14:39:15.766693+00:00"
+    }
+  ],
+  "candidates_7d": 228
+}
