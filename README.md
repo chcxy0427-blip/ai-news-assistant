@@ -1,4 +1,4 @@
-# 知更 · 每日 AI 新闻助手 v0.3
+# 知更 · 每日 AI 新闻助手 v0.4
 
 Python / FastAPI / SQLite / 原生网页 / 千问 Function Calling。
 
@@ -29,6 +29,16 @@ SMTP_SSL=true
 
 以上模型地址对应百炼北京地域；使用其他地域或套餐时填写对应地址。授权码不是 QQ 登录密码。密钥只在服务端加载，不进入 Git 或源码包。改配置后重启。
 
+## 第四版变化
+
+- 新增最近七天的候选池。每次检索到的新闻会写入 SQLite；条数不足时先查看池中已有候选，不必重复搜索，也不会把同一批结果反复抓取。
+- 新增 `trace_official`：只有媒体报道时，程序会读取报道正文里的链接，找到官方发布页并读取原文，简报改用官方 URL 并标注“回溯自媒体报道”。
+- 关键词扩展改为程序统一计算：交通、大模型、开源生态、AI 应用、前沿研究、AI 编程各有一组中英文同义词，用于排序、候选池过滤和工具提示，减少“相关新闻被漏选”。
+- 新闻来源增加开源中国、雷峰网；RSS 解析支持 RSS 1.0/RDF、dc:date 与更多日期字段，单个来源失败不会影响其他来源。
+- 新增新闻源状态页：记录每个来源上次检查是否可用、条数与耗时，失败来源会显示错误类型。
+- 重复调用相同检索会直接报错并提示复用已有结果，减少无效搜索和生成时间。
+- 测试从 45 项增加到 63 项，新增候选池、官方原文回溯、关键词扩展、RSS 1.0 解析、引文修复和来源状态接口的用例。
+
 ## 第三版变化
 
 - 条数从“最多”改成“目标”。首先查最近24小时，不足时按默认开启的选项补最近7天；每条显示原始发布时间，较旧条目标明“近7天补充”。
@@ -52,11 +62,13 @@ SMTP_SSL=true
 
 ## Agent 与来源
 
-工具共10个：list_dir、read_file、search_content、write_file、bash、fetch_feeds、search_news、search_research、fetch_article、save_digest。
+工具共12个：list_dir、read_file、search_content、write_file、bash、fetch_feeds、search_news、search_research、fetch_article、candidate_pool、trace_official、save_digest。
 
 工具调用顺序、次数及正常结束由模型决定，程序负责执行与校验。最多28轮，轮间检查360秒预算；单次模型调用45秒超时，限流与临时服务错误最多两次短重试。每次任务的聚合搜索最多4次，避免无结果的近义词搜索耗尽轮数；其余轮数由模型自主选择工具。这是软预算，在途调用可能使实际耗时略长。
 
-直接来源包含 OpenAI、Google DeepMind/AI/Research、MIT News、Microsoft Research、NVIDIA，以及 Hugging Face、arXiv、量子位、IT之家。Google News 仅作线索发现，聚合页面没有正文时不能据标题生成内容。各来源能否访问、最近是否有合适内容会影响条数；部分来源失败会在日志记录。
+直接来源包含 OpenAI、Google DeepMind/AI/Research、MIT News、Microsoft Research、NVIDIA，以及 Hugging Face、arXiv、开源中国、量子位、雷峰网、IT之家。Google News 仅作线索发现，聚合页面没有正文时不能据标题生成内容。各来源能否访问、最近是否有合适内容会影响条数；部分来源失败会在日志记录，并在“新闻源状态”中显示。
+
+候选池默认保留最近八天（界面显示最近七天），只存标题、摘要、来源和链接，不存个人配置。官方机构页面大多没有 RSS 且常被反爬拦截，因此中文权威来源主要靠收录其原始域名、在媒体报道中回溯原文，以及用 `site:` 关键词检索来覆盖，而不是假装能直接抓取所有机构站点。
 
 文件工具限于 data/workspace；命令工具只允许 python --version、git --version。收件邮箱不会传给模型。未正常完成的简报作为草稿隐藏，不会正式展示或用于去重。
 
@@ -70,13 +82,14 @@ python -m unittest discover -s tests -v
 node --check dist/app.js
 ```
 
-详见 `VERIFICATION.md`。测试涵盖目标条数不足时追加检索、七天边界、来源域名、真实引文、未投递预览重生成、缓存、调度重试上限、进程锁和邮件幂等。真实联调样例另存于 examples；测试用例中的固定新闻明确为模拟数据。
+详见 `VERIFICATION.md`。63 项自动化测试覆盖目标条数不足时追加检索、七天边界、来源域名、真实引文、未投递预览重生成、缓存、调度重试上限、进程锁、邮件幂等，以及第四版新增的候选池、官方原文回溯、关键词扩展和来源状态接口。真实联调样例另存于 examples；测试用例中的固定新闻明确为模拟数据。第四版同一订阅的实测结果为 2/3 条，缺口原因见验收记录。
 
 ## 文件
 
 - app.py：接口、SQLite迁移、调度、邮件。
 - agent.py：模型工具循环与保存校验。
-- sources.py：RSS/Atom、时间窗、来源归类、缓存、正文提取。
+- sources.py：RSS/Atom、时间窗、来源归类、缓存、正文提取、关键词扩展、官方链接识别。
+- pool.py：最近七天候选池与各来源健康状态。
 - bootstrap.py / launch.py：依赖准备与浏览器启动。
 - instance.py：进程锁；dist/：网页；schema.sql：基础建表。
 - tests/：自动化测试；examples/：真实调用示例；.git/：版本历史。

@@ -1,2 +1,4 @@
 -r requirements.txt
 httpx>=0.27,<1
+# Starlette 1.x ships a TestClient that imports httpx2; older releases use httpx.
+httpx2>=2,<3
