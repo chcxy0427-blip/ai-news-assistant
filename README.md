@@ -2,6 +2,8 @@
 
 Python / FastAPI / SQLite / 原生网页 / 千问 Function Calling。
 
+项目做了什么、如何实现、当前限制及 GitHub 上传步骤，见 [项目说明与上传指南](docs/PROJECT_GUIDE.md)。
+
 ## 五分钟启动
 
 需要 Python 3.11+。Windows 双击 `start.cmd`；macOS/Linux 执行 `sh start.sh`。
