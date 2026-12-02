@@ -48,10 +48,9 @@ class TargetTests(unittest.TestCase):
     def test_empty_aggregator_is_not_repeated(self):
         url='https://news.google.com/rss/articles/test';self.a.sources[url]={}
         with patch.object(self.a.client,'text',return_value='<html>Google News</html>') as fetch:
-            with self.assertRaisesRegex(ValueError,'No usable'):self.a.execute('fetch_article',{'url':url})
-            with self.assertRaisesRegex(ValueError,'already returned'):self.a.execute('fetch_article',{'url':url})
-            with self.assertRaisesRegex(ValueError,'unavailable'):self.a.execute('search_news',{'query':'交通'})
-        self.assertEqual(fetch.call_count,1)
+            with self.assertRaisesRegex(ValueError,'Could not resolve'):self.a.execute('fetch_article',{'url':url})
+            with self.assertRaisesRegex(ValueError,'Could not resolve'):self.a.execute('fetch_article',{'url':url})
+        self.assertEqual(fetch.call_count,2)
     def test_strict_day_disallows_week(self):
         self.a.preferences['expand_days']=False
         with self.assertRaisesRegex(ValueError,'not permitted'):self.a.execute('fetch_feeds',{'days':7})

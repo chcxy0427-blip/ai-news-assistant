@@ -18,6 +18,7 @@ class QualityTests(unittest.TestCase):
         self.a.evidence.clear()
         with self.assertRaisesRegex(ValueError,'headline'):self.a.execute('save_digest',{'items':[self.item]})
     def test_unrelated_topic_cannot_be_saved(self):
+        self.a.preferences['relax_when_short']=False
         self.item['topic']='AI 应用'
         with self.assertRaisesRegex(ValueError,'outside'):self.a.execute('save_digest',{'items':[self.item]})
     def test_rejected_relevance_cannot_be_saved(self):

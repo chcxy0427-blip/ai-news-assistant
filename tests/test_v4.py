@@ -159,4 +159,4 @@ class SourceEndpointTests(unittest.TestCase):
         self.assertEqual(len(rows),2)
         self.assertTrue(any(r['name']=='量子位' and r['ok']==0 for r in rows))
         status=self.client.get('/api/status').json()
-        self.assertEqual(status['version'],'0.4');self.assertIn('candidates_7d',status)
+        self.assertEqual(status['version'],'0.5');self.assertIn('candidates_7d',status)

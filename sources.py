@@ -173,6 +173,38 @@ def official_links(html,base,limit=6):
     return out
 
 def _norm_title(title):return re.sub(r'\W','',(title or '').lower())
+def title_grams(title):
+    normalized=_norm_title(title)
+    return {normalized[i:i+3] for i in range(max(0,len(normalized)-2))}
+def same_event(title_a,title_b):
+    """Cheap event identity: near-identical or heavily overlapping headlines."""
+    a,b=_norm_title(title_a),_norm_title(title_b)
+    if not a or not b:return False
+    if a==b:return True
+    if min(len(a),len(b))<12:return False
+    if SequenceMatcher(None,a,b).ratio()>0.85:return True
+    grams_a,grams_b=title_grams(title_a),title_grams(title_b)
+    if not grams_a or not grams_b:return False
+    return len(grams_a&grams_b)/max(1,min(len(grams_a),len(grams_b)))>0.7
+def suggest_queries(topics,keywords,limit=8):
+    """Deterministic query matrix so the model does not have to invent searches."""
+    words=[w.strip() for w in re.split(r'[,，、;；/\s]+',keywords or '') if w.strip()]
+    topics=[t for t in (topics or []) if t]
+    out=[]
+    for word in words:
+        for topic in topics[:2]:out.append(word+' '+topic)
+        out.append(word+' AI 应用')
+        out.append(word+' 典型案例')
+        out.append(word+' 最新进展')
+    for topic in topics[:2]:
+        out.append(topic+' 开源 发布')
+    if '交通' in words and '大模型' in topics:
+        out.insert(0,'自动驾驶 大模型');out.insert(1,'智驾 端到端 模型')
+    deduped=[]
+    for query in out:
+        if query not in deduped:deduped.append(query)
+    return deduped[:limit]
+
 
 class SourceClient:
     def __init__(self,fetch,plain,cache):

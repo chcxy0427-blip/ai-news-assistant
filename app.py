@@ -1,6 +1,6 @@
 import json, os, sqlite3, threading, uuid, time, smtplib, ssl, re
 from pathlib import Path
-from datetime import datetime,timedelta
+from datetime import datetime,timedelta,timezone
 from zoneinfo import ZoneInfo
 from email.message import EmailMessage
 from contextlib import asynccontextmanager, contextmanager
@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
-from agent import Agent, ROOT
+from agent import Agent, ROOT, SourceClient, fetch, plain
 from instance import single_instance
 from pool import CandidatePool
 
@@ -44,6 +44,8 @@ class Preferences(BaseModel):
     time:str=Field(default='08:30',pattern=r'^(?:[01]\d|2[0-3]):[0-5]\d$')
     enabled:bool=False
     expand_days:bool=True
+    relax_when_short:bool=True
+    monitor:bool=True
 def preferences():
     with db() as c: row=c.execute('SELECT payload FROM settings WHERE id=1').fetchone()
     return {**Preferences().model_dump(),**json.loads(row[0])} if row else Preferences().model_dump()
@@ -72,7 +74,8 @@ def deliver(did,p):
         msg['Message-ID']='<'+did+'@ai-brief.local>'
         metadata=json.loads(row['metadata'] or '{}')
         shortfall=('目标 '+str(metadata.get('target_count'))+' 条，实际 '+str(len(items))+' 条。'+metadata.get('shortfall_reason','')+'\n\n') if metadata.get('missing_count',0)>0 else ''
-        msg.set_content(shortfall+'\n\n'.join(i['title']+'\n'+i['summary']+'\n与你相关：'+i['relevance']+'\n来源：'+i.get('source_name','')+'\n来源类型：'+i.get('source_label','')+'\n发布时间：'+i['published_at']+'\n'+i['url'] for i in items) or '最近24小时没有符合偏好的新闻。')
+        relaxed=('其中 '+str(metadata['relaxed_count'])+' 条为放宽补充（关键词相关、原文含 AI 技术，话题不完全匹配）。\n\n') if metadata.get('relaxed_count') else ''
+        msg.set_content(relaxed+shortfall+'\n\n'.join(i['title']+'\n'+i['summary']+'\n与你相关：'+i['relevance']+'\n来源：'+i.get('source_name','')+'\n来源类型：'+i.get('source_label','')+'\n发布时间：'+i['published_at']+'\n'+i['url'] for i in items) or '最近24小时没有符合偏好的新闻。')
         host=os.environ['SMTP_HOST']; port=int(os.getenv('SMTP_PORT','587'))
         if os.getenv('SMTP_SSL','false').lower()=='true': server=smtplib.SMTP_SSL(host,port,timeout=20,context=ssl.create_default_context())
         else:
@@ -92,6 +95,7 @@ def deliver(did,p):
         with db() as c: c.execute('UPDATE digests SET delivery=? WHERE id=?',(status,did))
     return status
 def work(rid,mode,p,send_email=False):
+    engine=None; outcome='completed'; failure=''
     try:
         if mode=='demo':
             items=json.loads((BASE/'dist'/'demo.json').read_text(encoding='utf-8'))
@@ -113,8 +117,16 @@ def work(rid,mode,p,send_email=False):
                 except Exception as e: add_log(rid,{'tool':'mail_delivery','status':'error','result':str(e)[:200]})
         with db() as c: c.execute("UPDATE runs SET status='completed' WHERE id=?",(rid,))
     except Exception as e:
+        outcome='failed'; failure=str(e)[:300]
         with db() as c: c.execute("UPDATE runs SET status='failed',error=? WHERE id=?",(str(e)[:300],rid))
-    finally: LOCK.release()
+    finally:
+        try:
+            if POOL:
+                payload=engine.case_payload() if engine else {'preferences':{k:v for k,v in p.items() if k!='email'},'mode':mode}
+                if failure:payload['error']=failure
+                POOL.record_case('run',outcome,payload,rid)
+        except Exception:pass
+        LOCK.release()
 def begin(mode,day=None,send_email=False):
     if mode=='live' and not configured(): raise HTTPException(400,'请先在 .env 配置模型地址、密钥和模型名')
     if not LOCK.acquire(blocking=False): raise HTTPException(409,'已有任务运行中')
@@ -142,8 +154,30 @@ def schedule_once(current=None):
             try:return begin('live',day,send_email=True)
             except (HTTPException,sqlite3.IntegrityError):pass
     return None
+def watch_once(current=None):
+    """Silent source check every six hours: keeps the pool warm, never sends mail."""
+    p=preferences()
+    if not POOL or not p.get('monitor',True):return None
+    now=current or datetime.now(timezone.utc)
+    last=POOL.monitor_last()
+    if last:
+        try:
+            if (now-datetime.fromisoformat(last)).total_seconds()<6*3600:return None
+        except ValueError:pass
+    started=time.monotonic();client=SourceClient(fetch,plain,ROOT.parent/'cache')
+    try:
+        result=client.feeds(1,'all',p.get('keywords',''))
+        POOL.remember(result['items']);POOL.record_health(client.health_rows())
+        POOL.record_case('watch','ok',{'items':len(result['items']),'sources':result['source_count'],'candidates':result['candidate_count'],'errors':result['errors'][:5],'pool':POOL.count(7),'duration_ms':int((time.monotonic()-started)*1000)})
+    except Exception as e:
+        POOL.record_case('watch','failed',{'error':str(e)[:200],'duration_ms':int((time.monotonic()-started)*1000)})
+    POOL.monitor_mark(now.isoformat())
+    return True
 def scheduler():
-    while not STOP.wait(30):schedule_once()
+    while not STOP.wait(30):
+        schedule_once()
+        try:watch_once()
+        except Exception:pass
 @asynccontextmanager
 async def lifespan(app):
     with single_instance(DB.parent/'service.lock'):
@@ -163,10 +197,13 @@ def status():
     if today and today['status']=='failed' and today['attempts']<3:due=max(current+timedelta(seconds=30),datetime.fromisoformat(today['created_at'])+timedelta(minutes=5))
     elif today:due+=timedelta(days=1)
     elif due<current:due=current+timedelta(seconds=30)
-    return {'version':'0.4','live_ready':configured(),'smtp_ready':bool(os.getenv('SMTP_HOST') and os.getenv('SMTP_FROM')),'local_only':True,'next_run_at':due.isoformat() if p['enabled'] else None,'last_run':dict(last) if last else None,'candidates_7d':POOL.count(7) if POOL else 0}
+    return {'version':'0.5','live_ready':configured(),'smtp_ready':bool(os.getenv('SMTP_HOST') and os.getenv('SMTP_FROM')),'local_only':True,'next_run_at':due.isoformat() if p['enabled'] else None,'last_run':dict(last) if last else None,'candidates_7d':POOL.count(7) if POOL else 0,'monitor_last':POOL.monitor_last() if POOL else ''}
 @app.get('/api/sources')
 def list_sources():
     return {'items':POOL.health() if POOL else []}
+@app.get('/api/cases')
+def list_cases(limit:int=30):
+    return {'items':POOL.cases(max(1,min(limit,100))) if POOL else []}
 @app.get('/api/preferences')
 def get_preferences(): return preferences()
 @app.put('/api/preferences')
